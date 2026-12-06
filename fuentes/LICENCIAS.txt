@@ -1,0 +1,5 @@
+Tipos de letra incluidos con Lumbrera (todos de uso libre):
+- Quicksand, Lato, Roboto, Dosis, Raleway, Oregano, Kaushan Script, Tangerine, Poppins, Inter, Lora, Caladea, Carlito: SIL Open Font License 1.1
+- Atami: incluida en el paquete original de Proyektor
+- Adventor, Bonum, Chorus, Heros, Pagella, Termes (familia TeX Gyre, GUST e-foundry): GUST Font License (libre)
+Las fuentes se recortaron a los caracteres del español para que pesen menos.

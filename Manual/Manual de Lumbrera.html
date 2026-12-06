@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Lumbrera</title>
+<style>
+:root{--acento:#d99a1e;--rojo:#e0234e;--texto:#1d1f24;--suave:#5c6170;--fondo:#ffffff;--caja:#f6f4ef;--borde:#e4e0d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.6 "Segoe UI",Lato,Arial,sans-serif}
+.hoja{max-width:1000px;margin:0 auto;padding:28px 22px 60px}
+header.portada{text-align:center;padding:50px 10px 30px;border-bottom:3px solid var(--acento);margin-bottom:26px}
+.portada .llama{width:70px;height:70px;color:var(--acento)}
+.portada h1{font-size:44px;margin:8px 0 4px;letter-spacing:.02em}
+.portada p{margin:4px 0;color:var(--suave)}
+.portada .lema{font-style:italic;margin-top:14px}
+h2{font-size:28px;margin:46px 0 8px;padding-top:12px;border-top:2px solid var(--borde);display:flex;align-items:center;gap:10px}
+h2 .num{background:var(--acento);color:#fff;border-radius:10px;padding:2px 12px;font-size:20px}
+h3{font-size:21px;margin:28px 0 6px}
+p{margin:8px 0}
+img{width:100%;border-radius:10px;border:1px solid var(--borde);box-shadow:0 4px 18px rgba(0,0,0,.12);margin:10px 0 6px;display:block}
+img.chica{width:auto;max-width:360px;margin-left:auto;margin-right:auto}
+.pasos{list-style:none;padding:0;margin:8px 0 14px;counter-reset:n}
+.pasos li{position:relative;padding:6px 0 6px 44px;border-bottom:1px dashed var(--borde)}
+.pasos li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.consejo{background:#fff8e1;border-left:5px solid var(--acento);border-radius:8px;padding:10px 14px;margin:12px 0}
+.ojo{background:#fdecef;border-left:5px solid var(--rojo);border-radius:8px;padding:10px 14px;margin:12px 0}
+.indice{columns:2;column-gap:30px;background:var(--caja);border-radius:12px;padding:16px 22px;margin:14px 0 6px}
+.indice a{display:block;color:var(--texto);text-decoration:none;padding:3px 0}
+.indice a:hover{color:var(--acento)}
+kbd{background:#eee;border:1px solid #ccc;border-bottom-width:3px;border-radius:5px;padding:0 7px;font:600 14px Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td{border-bottom:1px solid var(--borde);padding:7px 8px;vertical-align:top}
+td:first-child{white-space:nowrap;width:1%}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pie{text-align:center;color:var(--suave);margin-top:50px;border-top:2px solid var(--borde);padding-top:16px;font-size:15px}
+@media (max-width:700px){.indice{columns:1}.dos{grid-template-columns:1fr}.portada h1{font-size:34px}}
+@media print{body{font-size:12.5pt}h2,h3{break-after:avoid-page}h3+img,h2+img,h2+p,h3+div{break-before:avoid-page}.hoja{padding:0}h2{break-before:page;border-top:0;margin-top:0}h2.sin-salto{break-before:auto}img{break-inside:avoid;box-shadow:none}.pasos li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<header class="portada">
+  <svg viewBox="0 0 24 24" class="llama"><path d="M12 2c2.5 3 4 5.2 4 7.3A4 4 0 0 1 12 13.5a4 4 0 0 1-4-4.2C8 7.2 9.5 5 12 2z" fill="currentColor"/><path d="M6 15h12l-1.2 3.5a2 2 0 0 1-1.9 1.5H9.1a2 2 0 0 1-1.9-1.5L6 15z" fill="currentColor" opacity=".55"/><rect x="9" y="20.6" width="6" height="1.4" rx=".7" fill="currentColor" opacity=".55"/></svg>
+  <h1>Manual de Lumbrera</h1>
+  <p><b>Paso a paso, con imágenes, para cualquier persona que sirva en la proyección.</b></p>
+  <p class="lema">«Lámpara es a mis pies tu palabra, y lumbrera a mi camino.» — Salmo 119:105</p>
+  <p style="margin-top:16px">Creado por Kenani Habacuc Abraham Castellon · khcaste@gmail.com</p>
+</header>
+
+<p><b>Cómo leer este manual:</b> en cada imagen, los botones importantes están marcados con un <b style="color:var(--rojo)">recuadro rojo y un número</b>. Debajo de la imagen, cada número explica para qué sirve ese botón.</p>
+
+<nav class="indice">
+  <a href="#guia">★ Guía rápida: antes, durante y después del culto</a>
+  <a href="#abrir">1. Abrir Lumbrera (Windows, Mac o Linux)</a>
+  <a href="#pantalla">2. La pantalla principal</a>
+  <a href="#arriba">3. Botones de arriba</a>
+  <a href="#tv">4. Proyectar en las TVs</a>
+  <a href="#envivo">5. Panel “En vivo”</a>
+  <a href="#biblia">6. Biblia</a>
+  <a href="#cantos">7. Cantos</a>
+  <a href="#videos">8. Videos y música de fondo</a>
+  <a href="#anuncios">9. Anuncios</a>
+  <a href="#idiomas">10. Idiomas y traducción en vivo</a>
+  <a href="#transmitir">11. Transmitir en vivo</a>
+  <a href="#fondos">12. Fondos</a>
+  <a href="#estilo">13. Estilo</a>
+  <a href="#celular">14. Control desde celular, tablet o computadora</a>
+  <a href="#musicos">15. Pantalla de los músicos</a>
+  <a href="#autotune">16. Auto-tune para los cantantes</a>
+  <a href="#teclado">17. Atajos del teclado</a>
+  <a href="#problemas">18. Si algo no funciona</a>
+</nav>
+
+<!-- guia -->
+<h2 id="guia"><span class="num">★</span> Guía rápida: antes, durante y después del culto</h2>
+<p>Si es la primera vez, lea los capítulos completos. Esta guía es para cuando ya sabe usarlo y quiere acordarse de los pasos.</p>
+<h3>Antes del culto (unos 30 minutos antes)</h3>
+<ol class="pasos">
+  <li>Abra Lumbrera: <b>“Abrir Lumbrera”</b> en Windows, o <b>“Abrir Lumbrera (Mac o Linux)”</b> en Mac (capítulo 1). Revise que arriba diga la versión más nueva.</li>
+  <li>Conecte la TV o el proyector, y abra la <b>Pantalla de proyección</b> en la TV (capítulo 4).</li>
+  <li>Ponga la <b>música de fondo</b> si la va a usar (capítulo 8) y la <b>bienvenida</b> (capítulo 5).</li>
+  <li>Escriba la <b>cinta de anuncios</b> y, si quiere, una <b>cuenta regresiva</b> (capítulo 9).</li>
+  <li>Si hay traducción: encienda EN o FR y pruebe <b>🎙 Traducción en vivo</b> hablando un poco (capítulo 10).</li>
+  <li>Si usa el celular: revise que se conecte (capítulo 14). Si usa el Auto-tune: enciéndalo y pruébelo con el cantante (capítulo 16).</li>
+</ol>
+<h3>Durante el culto</h3>
+<ul>
+  <li><b>Biblia:</b> escriba la cita, toque el versículo y siga con <b>Siguiente ▶</b> (capítulo 6).</li>
+  <li><b>Cantos:</b> busque el canto y toque cada estrofa, o use los números 1 a 9 (capítulo 7).</li>
+  <li><b>Entre partes:</b> <kbd>N</kbd> pone pantalla negra y <kbd>C</kbd> quita el texto y deja el fondo (capítulo 5).</li>
+  <li><b>Videos:</b> toque la imagen para proyectarlo, o <b>🎵 De fondo</b> para que solo suene (capítulo 8).</li>
+</ul>
+<h3>Después del culto</h3>
+<ol class="pasos">
+  <li>Apague la música con <b>Apagar suave</b> y quite la cinta si quedó puesta.</li>
+  <li>Si transmitió en vivo, toque <b>Terminar transmisión</b> y confirme con otro toque (capítulo 11).</li>
+  <li>Si el Auto-tune estaba encendido, apáguelo y deje el botón MIX del canal del cantante como estaba en la consola (capítulo 16).</li>
+  <li>Cada mes, descargue una <b>copia de seguridad</b> (Estilo → Copia de seguridad → Descargar copia) de sus cantos y ajustes (capítulo 13).</li>
+</ol>
+<div class="consejo">Si algo falla durante el culto, mire el capítulo 18: tiene las soluciones de los problemas más comunes.</div>
+
+<!-- 1 -->
+<h2 id="abrir"><span class="num">1</span> Abrir Lumbrera</h2>
+<p>Después de descomprimir el archivo .zip, entre a la carpeta <b>Lumbrera</b>.</p>
+<table>
+<tr><td><b>Windows</b></td><td>Doble clic en <b>“Abrir Lumbrera”</b> (el que tiene el ícono de engranaje, es un archivo .bat).</td></tr>
+<tr><td><b>Mac</b></td><td>Doble clic en <b>“Abrir Lumbrera (Mac o Linux)”</b> (el que dice “Mac o Linux”; Mac no muestra la extensión .command).</td></tr>
+<tr><td><b>Linux</b></td><td>Igual que en Mac: <b>“Abrir Lumbrera (Mac o Linux)”</b>.</td></tr>
+</table>
+<div class="ojo"><b>Nunca abra “Lumbrera.html” directamente</b> (ni en Windows, ni en Mac, ni en Linux): así YouTube y el celular no funcionan. Siempre abra con el archivo de arranque de su sistema.</div>
+<img src="img/m00-carpeta.jpg" alt="Carpeta de Lumbrera">
+<h3>En Windows (Windows 7, 8, 10 y 11)</h3>
+<ol class="pasos">
+  <li>Haga <b>doble clic en “Abrir Lumbrera”</b> (el ícono de la ventanita con engranaje ⚙). Siempre abra el programa así. Se abre con <b>Google Chrome</b> (la traducción es más rápida); si la compu no tiene Chrome, usa Microsoft Edge.</li>
+  <li>Si Windows pregunta por <b>PowerShell</b> o el <b>Firewall</b>, toque <b>Permitir</b>.</li>
+  <li>Se abre Lumbrera. Arriba a la izquierda dice la <b>versión</b>: así sabe que abrió la más nueva.</li>
+</ol>
+<div class="ojo"><b>No abra el archivo que se llama solo “Lumbrera”</b> (el del ícono del navegador): así YouTube no funciona.</div>
+<h3>En Mac</h3>
+<ol class="pasos">
+  <li>Instale <b>Python 3</b> una sola vez: gratis en python.org. En Mac, si aparece una ventana para instalar las “herramientas de línea de comandos”, acepte; tarda unos minutos.</li>
+  <li>Haga <b>doble clic en “Abrir Lumbrera (Mac o Linux)”</b>. Si Mac dice que no lo puede abrir porque no es de un desarrollador conocido, haga <b>clic derecho → Abrir → Abrir</b>. Solo pasa la primera vez.</li>
+  <li>Si Mac pregunta si Python puede <b>aceptar conexiones de red</b> (firewall), toque <b>Permitir</b>: es para que el celular se conecte.</li>
+  <li>Se abre Lumbrera en Chrome o Edge, en ventana propia. Si no tiene ninguno, se abre en el navegador normal.</li>
+</ol>
+<h3>En Linux</h3>
+<ol class="pasos">
+  <li>Instale <b>Python 3</b> y <b>Google Chrome</b> o <b>Chromium</b> (con el administrador de paquetes de su distribución).</li>
+  <li>Haga doble clic en <b>“Abrir Lumbrera (Mac o Linux)”</b>. Si el administrador de archivos solo lo muestra como texto, clic derecho → <b>Propiedades → Permisos → Permitir ejecutar</b>, o abra una terminal en la carpeta y escriba <kbd>sh "Abrir Lumbrera (Mac o Linux).command"</kbd>.</li>
+  <li>Se abre Lumbrera en Chrome o Chromium, en ventana propia.</li>
+</ol>
+<div class="consejo"><b>En Mac, use Google Chrome para la traducción en vivo.</b> Es el único navegador que tiene el traductor rápido (Safari y Firefox usan el traductor por internet, que es más lento). Mac pedirá permiso para el micrófono: toque “Permitir”.</div>
+<div class="consejo"><b>Otros archivos de la carpeta:</b><br>
+• <b>Permitir el celular (una sola vez)</b>: solo Windows (en Mac y Linux se usa el firewall, ver capítulo 1). Para manejar Lumbrera desde el celular (ver capítulo 14).<br>
+• <b>LEEME</b> y <b>ACERCA DE</b>: guía corta y la historia del programa.<br>
+• Para tenerlo a mano en Windows: clic derecho en “Abrir Lumbrera” → <b>Enviar a → Escritorio</b>. En Mac: arrástrelo al Escritorio mientras mantiene la tecla <kbd>Opción</kbd>.</div>
+
+<!-- 2 -->
+<h2 id="pantalla"><span class="num">2</span> La pantalla principal</h2>
+<img src="img/m01-principal.jpg" alt="Pantalla principal">
+<ol class="pasos">
+  <li><b>Menú</b>: las secciones del programa (Biblia, Cantos, Videos, Anuncios, Transmitir, Fondos, Estilo). Toque una para abrirla.</li>
+  <li><b>Zona de trabajo</b>: aquí se busca y se elige lo que se va a mostrar. Cambia según la sección.</li>
+  <li><b>Panel “En vivo”</b>: muestra lo que el público está viendo y tiene los botones para manejar la pantalla durante el culto.</li>
+  <li><b>Botones de arriba</b>: abrir las pantallas, músicos, celular, idioma y ayuda.</li>
+  <li><b>Manual</b> (ícono de libro) y <b>Acerca de</b> (ícono “i”): pequeños, abajo de todo en la barra de la izquierda. Abren este manual y la historia de Lumbrera.</li>
+</ol>
+
+<!-- 3 -->
+<h2 id="arriba"><span class="num">3</span> Botones de arriba</h2>
+<img src="img/m02-arriba.jpg" alt="Botones de arriba">
+<ol class="pasos">
+  <li><b>Lumbrera</b> (el nombre): abre “Acerca de Lumbrera”, en español, inglés y francés: la historia del programa, el agradecimiento del creador y el correo para sugerencias.</li>
+  <li><b>🌐 Pantalla de traducción</b>: abre una segunda pantalla que muestra <b>solo lo que predica el pastor, traducido</b> (inglés, francés…), para la TV de los visitantes que no hablan español.</li>
+  <li><b>📖 Traducir versículos</b> (<i>solo en la pantalla de proyección</i>): al tocarlo, los versículos y cantos salen también en los idiomas que tenga encendidos (EN, FR…), debajo del texto en español. No abre ventana nueva. Tóquelo otra vez para dejarlos solo en español.</li>
+  <li><b>Pantalla de proyección</b>: abre la ventana que ve el público (ver capítulo 4).</li>
+  <li><b>🎵 Músicos</b>: abre una pantalla para los músicos (ver capítulo 15).</li>
+  <li><b>📱 Celular</b>: para manejar Lumbrera desde el celular (ver capítulo 14).</li>
+  <li><b>🌐 ES</b>: idioma de los botones y menús de Lumbrera: <b>Español, English o Français</b>. Lo que se proyecta no cambia (para eso están los botones EN / FR del panel “En vivo”).</li>
+  <li><b>?</b> Ayuda: atajos del teclado, el manual y “Acerca de”.</li>
+</ol>
+<p>A la izquierda de estos botones, una etiqueta dice <b>“Pantalla cerrada”</b> o <b>“Proyectando”</b>. Cuando se transmite en vivo aparece también <b style="color:var(--rojo)">🔴 EN VIVO</b> con el tiempo.</p>
+
+<!-- 4 -->
+<h2 id="tv"><span class="num">4</span> Proyectar en las TVs</h2>
+<ol class="pasos">
+  <li>Conecte el cable HDMI de la compu a la TV o al proyector.</li>
+  <li>En Windows apriete <kbd>Windows</kbd> + <kbd>P</kbd> y elija <b>“Extender”</b> (no “Duplicar”). En Mac: Ajustes del Sistema → Pantallas, y elija <b>“Extender”</b>. Así su compu queda con los controles y el público solo ve la presentación.</li>
+  <li>En Lumbrera toque <b>“Pantalla de proyección”</b>. Se abre una ventana nueva.</li>
+  <li><b>Arrastre esa ventana</b> hacia la TV (llévela con el mouse más allá del borde de su pantalla).</li>
+  <li>Haga <b>doble clic</b> sobre ella (o <kbd>F11</kbd>) para <b>pantalla completa</b>. ¡Listo!</li>
+</ol>
+<img src="img/m03-proyeccion.jpg" alt="Pantalla de proyección">
+<p>Así se ve la pantalla de proyección: el versículo o el canto, grande y centrado, con la cita abajo. El tamaño de la letra se ajusta solo a cada TV.</p>
+<div class="consejo">Para la <b>Pantalla de traducción</b> (botón 🌐) se hace lo mismo: se abre otra ventana, se arrastra a la otra TV y doble clic.</div>
+
+<!-- 5 -->
+<h2 id="envivo"><span class="num">5</span> Panel “En vivo”</h2>
+<p>Está siempre a la derecha, en todas las secciones. Es el “control remoto” del culto.</p>
+<img src="img/m04-envivo.jpg" alt="Panel En vivo">
+<ol class="pasos">
+  <li><b>Vista en vivo</b>: lo mismo que ve el público en las TVs, en pequeño.</li>
+  <li><b>◀ Anterior</b>: vuelve al versículo o estrofa anterior (tecla <kbd>←</kbd>).</li>
+  <li><b>Siguiente ▶</b>: pasa al próximo versículo o estrofa (tecla <kbd>→</kbd> o <kbd>Espacio</kbd>).</li>
+  <li><b>Idiomas</b>: botones 🇬🇧 EN, 🇫🇷 FR para mostrar la traducción debajo del español (ver capítulo 10).</li>
+  <li><b>Quitar texto</b>: borra el texto y deja solo el fondo (tecla <kbd>C</kbd>).</li>
+  <li><b>Pantalla negra</b>: pone todo en negro; tóquelo otra vez para volver (tecla <kbd>N</kbd>).</li>
+  <li><b>🎙 Traducción en vivo</b>: escucha al predicador y pone en la pantalla lo que dice, traducido (ver capítulo 10).</li>
+  <li><b>Más controles</b>: abre más botones (ver abajo). Se pone amarillo si algo de ahí está encendido.</li>
+  <li><b>Versículos proyectados</b>: la lista de los versículos que ya mostró, con el texto. Tóquelo para volver a usarlo. “borrar” limpia la lista.</li>
+</ol>
+<h3>Más controles</h3>
+<img src="img/m05-mascontroles.jpg" alt="Más controles">
+<ol class="pasos">
+  <li><b>Logo</b>: muestra u oculta el logo de la iglesia en una esquina (tecla <kbd>L</kbd>).</li>
+  <li><b>Bienvenida</b>: muestra la pantalla de bienvenida con la imagen de la iglesia (tecla <kbd>W</kbd>).</li>
+  <li><b>⚙ Ajustes de traducción en vivo</b>: tamaño, lugar y opciones de los subtítulos.</li>
+  <li><b>Escribir rápido</b>: escriba cualquier frase y apriete <kbd>Enter</kbd> o ▶: sale en la pantalla al instante.</li>
+</ol>
+
+<!-- 7 -->
+<h2 id="biblia"><span class="num">6</span> Biblia</h2>
+<h3>Buscar un pasaje</h3>
+<img src="img/m07-biblia-buscar.jpg" alt="Buscar en la Biblia">
+<ol class="pasos">
+  <li>Escriba el <b>libro y la cita</b>: <i>Juan 3:16</i>, <i>Salmos 23</i>, <i>1 Corintios 13:4-7</i>. También sirve abreviado: <i>jn 3 16</i>, <i>sal 23</i>. Aunque se equivoque en una letra (“Jaun”), encuentra el libro.</li>
+  <li>Mientras escribe aparece la <b>lista de libros</b>: elija con el mouse o con las flechas y <kbd>Enter</kbd>.</li>
+</ol>
+<h3>Elegir y proyectar</h3>
+<img src="img/m08-biblia-capitulo.jpg" alt="Capítulo abierto">
+<ol class="pasos">
+  <li><b>Lista de libros</b>: toque un libro para abrirlo.</li>
+  <li><b>Capítulos</b>: toque el número del capítulo.</li>
+  <li><b>Versículos</b>: toque uno y <b>sale en la pantalla</b>. El que está en vivo queda marcado. Siga con <b>Siguiente ▶</b>.</li>
+  <li><b>▶ Proyectar</b>: envía lo que escribió arriba.</li>
+</ol>
+<h3>Buscar una frase</h3>
+<img src="img/m09-biblia-frase.jpg" alt="Buscar frase">
+<ol class="pasos">
+  <li>En la segunda línea escriba lo que recuerde del versículo: <i>“la paga del pecado”</i>, <i>“todo lo puedo”</i>.</li>
+  <li>Toque <b>Buscar frase</b> (o <kbd>Enter</kbd>). La ✕ borra la búsqueda.</li>
+  <li>Arriba salen los que tienen la frase exacta. Toque uno para proyectarlo. “Señor” también encuentra “Jehová”.</li>
+</ol>
+<h3>Agrandar o achicar los cuadros</h3>
+<img src="img/m10-biblia-tamanos.jpg" alt="Tamaños">
+<ol class="pasos">
+  <li><b>Borde entre libros y versículos</b>: pase el mouse, se ilumina una raya amarilla; arrástrela.</li>
+  <li><b>Borde del panel de la derecha</b>: arrástrelo para hacerlo más ancho o más angosto.</li>
+  <li><b>A− A+</b>: aparecen al pasar el mouse sobre un cuadro; cambian el tamaño de la letra (también <kbd>Ctrl</kbd> + rueda del mouse; en Mac, <kbd>⌘</kbd> + rueda).</li>
+  <li><b>Raya arriba del historial</b>: arrástrela hacia arriba para agrandar el historial.</li>
+</ol>
+<div class="consejo">Doble clic en un borde = vuelve al tamaño original. Todo queda guardado.</div>
+<h3>Versiones de la Biblia</h3>
+<img src="img/m11-versiones.jpg" alt="Versiones">
+<p>Con <b>“Versiones…”</b> se agregan otras Biblias (Reina Valera 1909, King James en inglés, Louis Segond en francés), gratis de <b>ebible.org</b>. También puede mostrar una <b>versión paralela</b> debajo de cada versículo.</p>
+
+<!-- 8 -->
+<h2 id="cantos"><span class="num">7</span> Cantos</h2>
+<img src="img/m12-cantos.jpg" alt="Cantos">
+<ol class="pasos">
+  <li><b>Buscar</b>: escriba el título o una frase del canto.</li>
+  <li><b>▶ Proyectar</b>: muestra el primer canto encontrado.</li>
+  <li><b>Cancionero</b>: elija uno solo o “Todos los cancioneros”.</li>
+  <li><b>Lista</b>: toque un canto para abrirlo.</li>
+</ol>
+<img src="img/m13-canto-abierto.jpg" alt="Canto abierto">
+<ol class="pasos">
+  <li><b>Estrofas</b>: cada cuadro es una diapositiva. Tóquela y sale en la pantalla. Con las teclas <kbd>1</kbd> a <kbd>9</kbd> va directo a esa estrofa.</li>
+  <li><b>Editar</b>: corrige la letra, el orden, el tono (para los músicos) o borra el canto.</li>
+  <li><b>▶ Proyectar</b>: empieza desde la primera estrofa.</li>
+</ol>
+<img src="img/m14-canto-mas.jpg" alt="Más opciones de cantos">
+<ol class="pasos">
+  <li><b>+ Nuevo</b>: escriba o pegue la letra de un canto nuevo (deje una línea en blanco entre estrofas).</li>
+  <li><b>Importar cantos</b>: trae cantos de otros programas (Proyektor, OpenLP, OpenSong, FreeShow, archivos .txt).</li>
+  <li><b>Historial de cantos</b>: qué cantos se usaron cada día; se puede descargar en Excel.</li>
+</ol>
+
+<!-- 9 -->
+<h2 id="videos"><span class="num">8</span> Videos y música de fondo</h2>
+<img src="img/m15-videos.jpg" alt="Videos">
+<ol class="pasos">
+  <li><b>Pegue el enlace</b> de YouTube o escriba qué busca.</li>
+  <li><b>Buscar</b>: muestra los videos de YouTube. No necesita ninguna clave; solo internet. El video se reproduce igual que en Proyektor.</li>
+  <li><b>Toque la imagen</b> del video: empieza a reproducirse en la pantalla de proyección.</li>
+  <li><b>🎵 De fondo</b>: el video suena por los parlantes <b>sin salir en las TVs</b>. Ideal para música suave mientras se predica u ora.</li>
+  <li><b>Historial de YouTube</b>: todo lo que ya presentó. Búsquelo, márquelo con ★ como favorito y tóquelo para usarlo otra vez.</li>
+</ol>
+<h3>Mientras se reproduce</h3>
+<img src="img/m16-reproductor.jpg" alt="Reproductor">
+<ol class="pasos">
+  <li><b>⏯ Pausa / Seguir</b>.</li>
+  <li><b>⏮ Desde el inicio</b>.</li>
+  <li><b>Quitar video</b>: lo saca de la pantalla.</li>
+</ol>
+<div class="consejo">Si un video no se reproduce, aparece <b>“Abrir en YouTube”</b>: algunos dueños no permiten verlo fuera de YouTube. Se abre en su propia ventana; arrástrela a la TV. “Video de la compu…” reproduce un video guardado en la computadora.</div>
+<h3>Música de fondo</h3>
+<img src="img/m17-musica.jpg" alt="Música de fondo">
+<ol class="pasos">
+  <li>El <b>panel verde</b> muestra la canción que suena de fondo (se repite sola).</li>
+  <li><b>Volumen</b> de la música.</li>
+  <li><b>Pausa / Seguir</b>.</li>
+  <li><b>Apagar suave</b>: baja el volumen poco a poco y la pausa (ideal al terminar la prédica).</li>
+  <li><b>✕</b>: quita la música.</li>
+</ol>
+
+<!-- 10 -->
+<h2 id="anuncios"><span class="num">9</span> Anuncios</h2>
+<h3>Cinta de anuncios</h3>
+<img src="img/m18-cinta.jpg" alt="Cinta de anuncios">
+<ol class="pasos">
+  <li><b>Escriba el anuncio</b>. Cada línea es un anuncio distinto.</li>
+  <li><b>▶ Enviar cinta a la pantalla</b>: el texto pasa abajo, de derecha a izquierda, encima de lo que se esté mostrando.</li>
+  <li><b>Quitar cinta</b>.</li>
+  <li><b>Guardar anuncio</b>: queda en “Anuncios guardados” para otra vez. Puede marcar varios y “Pasar los marcados”.</li>
+  <li><b>Más opciones de la cinta</b>: letra, colores, alto, posición y etiqueta (por ejemplo “ANUNCIOS”).</li>
+</ol>
+<h3>Texto en pantalla completa y cuenta regresiva</h3>
+<img src="img/m19-texto.jpg" alt="Texto y cuenta regresiva">
+<ol class="pasos">
+  <li><b>Texto grande</b>: escriba lo que quiera mostrar en el centro de la pantalla (con un título pequeño opcional).</li>
+  <li><b>▶ Enviar a la pantalla</b>. Con “Actualizar mientras escribo”, la pantalla cambia mientras escribe.</li>
+  <li><b>Rápidos</b>: un toque y sale “Bienvenidos”, “Oración”, “Ofrenda”, “Santa Cena”…</li>
+  <li><b>Minutos</b> de la cuenta regresiva y el texto que la acompaña.</li>
+  <li><b>▶ Iniciar en la pantalla</b>: muestra la cuenta regresiva (útil antes de empezar el culto). “Detener” la quita.</li>
+</ol>
+
+<!-- 11 -->
+<h2 id="idiomas"><span class="num">10</span> Idiomas y traducción en vivo</h2>
+<h3>Mostrar la traducción</h3>
+<img src="img/m25-idiomas.jpg" alt="Idiomas">
+<ol class="pasos">
+  <li><b>🇬🇧 EN / 🇫🇷 FR</b>: tóquelo y la traducción aparece debajo del español. El numerito indica el orden. Tóquelo otra vez para quitarlo.</li>
+  <li><b>+</b>: agrega más idiomas (portugués, criollo haitiano, alemán…), y cambia color, Biblia y orden de cada uno.</li>
+  <li><b>✕</b>: quita todos los idiomas (tecla <kbd>I</kbd>).</li>
+  <li>La vista en vivo muestra el español y la traducción.</li>
+</ol>
+<div class="consejo">Los versículos salen <b>exactos</b> si agregó la Biblia de ese idioma (Biblia → Versiones…). Lo demás se traduce automáticamente y queda guardado (después funciona sin internet).</div>
+<h3>Pantalla de traducción</h3>
+<div class="dos"><img src="img/m26-pantalla-traduccion.jpg" alt="Pantalla de traducción con versículo"><img src="img/m26b-traduccion-en-vivo.jpg" alt="Pantalla de traducción en vivo"></div>
+<p>Con el botón <b>🌐 Pantalla de traducción</b> (arriba) se abre una pantalla <b>separada</b>, que muestra <b>solo lo que predica el pastor, traducido</b>. Está pensada para la TV de los visitantes que no hablan español.</p><ul><li><b>La pantalla de traducción</b> nunca muestra versículos, cantos, textos ni la cuenta regresiva. Cuando el pastor habla, la traducción aparece en letra grande; cuando hace silencio, la pantalla queda vacía.</li><li><b>La pantalla de proyección</b> (la que se usa para todo lo demás) sigue mostrando versículos, cantos y textos. Si tiene EN o FR encendidos <b>y</b> el botón <b>📖 Traducir versículos</b> está activado, esas traducciones salen debajo del texto. Si el botón está apagado, los versículos y cantos salen solo en español, aunque tenga EN o FR encendidos para la traducción en vivo.</li><li>Lo que dice el pastor <b>no sale en la pantalla de proyección</b> mientras la pantalla de traducción esté abierta, así las dos pantallas no se mezclan.</li></ul><p>Si no había un idioma encendido, se enciende el inglés solo.</p>
+<h3>Traducir versículos y cantos</h3>
+<p>Es un botón aparte de la traducción en vivo, para cuando necesita traducir los versículos o cantos. Pasos: 1) encienda EN o FR (los botones de idioma); 2) toque <b>📖 Traducir versículos</b>. Desde ese momento, lo que sale en la pantalla de proyección muestra el texto y la referencia en cada idioma encendido. Para volver a solo español, toque el mismo botón otra vez. La <b>pantalla de traducción</b> no cambia: sigue mostrando solo la prédica.</p>
+<h3>Traducción en vivo (lo que dice el predicador)</h3>
+<img src="img/m27-traduccion-vivo.jpg" alt="Traducción en vivo">
+<ol class="pasos">
+  <li>Encienda <b>EN</b> o <b>FR</b> y toque <b>🎙 Traducción en vivo</b>. El botón se pone rojo y dice “Traduciendo…”. Tóquelo otra vez para apagar.</li>
+  <li><b>Cuadro de estado</b>: dice si está escuchando, qué micrófono usa, una barrita verde que se mueve con el sonido y lo último que escuchó. Si hay un problema, lo explica en rojo.</li>
+  <li>Lo que se dice sale traducido: en la <b>pantalla de traducción</b> si está abierta (a pantalla completa, y nada más), o abajo en la pantalla de proyección si no hay pantalla de traducción.</li>
+</ol>
+<img src="img/m28-ajustes-traduccion.jpg" alt="Ajustes de traducción en vivo">
+<p><b>Ajustes</b> (Más controles → ⚙): mostrar o no el español, tamaño de letra, cuántas frases se ven, arriba o abajo, fondo, segundos de silencio para esconder, tipo de español del predicador y un correo (el traductor gratis por internet permite más palabras por día).</p>
+<div class="ojo"><b>Importante:</b> necesita internet. La primera vez el navegador pide permiso para el <b>micrófono</b>: toque “Permitir”. Para que escriba bien, lleve la voz con un <b>cable desde la consola de sonido</b> (salida DIRECT o AUX del canal del pastor) a la entrada de micrófono de la compu. “Abrir Lumbrera” usa <b>Google Chrome</b>, donde la traducción es casi instantánea y sin límite.</div>
+<div class="consejo"><b>¿Va lenta?</b> En el cuadro de estado dice qué traductor se usa: <b>⚡ traductor rápido</b> (Google Chrome: aparece en menos de medio segundo, sin límite) o <b>🌐 traductor por internet</b> (1 a 2 segundos, y tiene un límite gratis por día). Para la prédica completa conviene tener <b>Google Chrome instalado</b> (google.com/chrome) y abrir con “Abrir Lumbrera”.</div>
+
+<!-- 12 -->
+<h2 id="transmitir"><span class="num">11</span> Transmitir en vivo (Facebook, YouTube…)</h2>
+<img src="img/m20-transmitir.jpg" alt="Transmitir">
+<ol class="pasos">
+  <li><b>🔴 Empezar a transmitir</b>: comienza la transmisión. Para terminar, toque dos veces (así no se corta sin querer).</li>
+  <li><b>⏺ Grabar en la compu</b>: guarda el video del culto.</li>
+  <li><b>Conexión con OBS</b>: la dirección y la contraseña de OBS. Toque “Conectar”. Debajo aparecen los botones de las escenas (cámara, pantalla…).</li>
+  <li><b>Enviar a la transmisión lo que se proyecta</b>: encima de la cámara salen el versículo, el canto y la traducción. Elija “Franja abajo”, “Pantalla completa” o “Solo traducción en vivo”.</li>
+  <li><b>Dirección de la capa</b>: cópiela y péguela en OBS como fuente “Navegador”.</li>
+  <li><b>⏺ Grabar audio de la prédica</b>: sin OBS, guarda solo el sonido en la carpeta Descargas.</li>
+</ol>
+<div class="consejo"><b>Preparar una sola vez:</b> instale <b>OBS Studio</b> (gratis, obsproject.com). En OBS: <i>Herramientas → Ajustes del servidor WebSocket → Activar</i>. Copie la clave de Facebook (facebook.com/live/producer) o de YouTube (studio.youtube.com → Emitir en directo) en <i>Ajustes → Emisión</i>. Los pasos completos están en la tarjeta 3 de esta pestaña. Para Facebook y YouTube a la vez: restream.io.</div>
+
+<!-- 13 -->
+<h2 id="fondos"><span class="num">12</span> Fondos</h2>
+<img src="img/m21-fondos.jpg" alt="Fondos">
+<ol class="pasos">
+  <li><b>Filtros</b>: Todos, Descargados y míos, En movimiento, Fotos de Biblias, Colores.</li>
+  <li><b>Toque un fondo</b> y cambia al instante (el texto se queda).</li>
+  <li><b>🔎 Buscar fotos y videos en internet</b>: fotos reales y gratuitas.</li>
+  <li><b>+ Agregar imágenes o videos</b>: sume sus propios archivos.</li>
+</ol>
+<img src="img/m22-fondos-buscar.jpg" alt="Buscar fondos">
+<p>Elija un tema (cruz, atardecer, montañas…) o escriba qué busca. <b>“Agregar”</b> la guarda en la compu (después funciona sin internet); <b>“Usar ahora”</b> además la pone de fondo.</p>
+
+<!-- 14 -->
+<h2 id="estilo"><span class="num">13</span> Estilo (letras, colores y ajustes)</h2>
+<img src="img/m23-estilo.jpg" alt="Estilo">
+<ol class="pasos">
+  <li><b>Para qué es el estilo</b>: Biblia, Cantos, Textos, Cinta de anuncios o Idiomas. Cada uno tiene el suyo.</li>
+  <li><b>Temas rápidos</b>: cambian todo con un clic (Clásico, Moderno, Elegante, Alto contraste…).</li>
+  <li><b>Controles</b>: tipo de letra, tamaño (o “Automático”), color, sombra, contorno, caja detrás del texto, alineación, espacios y la cita.</li>
+  <li><b>Vista previa</b>: muestra cómo queda antes de proyectar.</li>
+</ol>
+<img src="img/m24-estilo-mas.jpg" alt="Más ajustes">
+<ol class="pasos">
+  <li><b>Descargar copia</b>: guarda sus cantos, anuncios, fondos y ajustes en un archivo. Hágalo cada mes en una memoria USB.</li>
+  <li><b>Restaurar copia</b>: los pasa a otra compu o a otro navegador.</li>
+</ol>
+<div class="consejo">En “Pantalla y TV”: <b>Modo liviano</b> para compus lentas, <b>Zona segura</b> si la TV corta los bordes, y <b>Contraste automático</b> si la letra no se ve sobre el fondo.</div>
+
+<!-- 15 -->
+<h2 id="celular"><span class="num">14</span> Control desde celular, tablet o computadora</h2>
+<p>Lumbrera se puede manejar desde <b>cualquier aparato con navegador</b> que esté en el mismo WiFi: celular Android o iPhone, tablet (iPad, Samsung…) u otra computadora o laptop. Todos se conectan igual: con el código QR o escribiendo la dirección y el PIN.</p>
+<p><b>Qué celulares y tablets sirven:</b> iPhone y iPad (Safari), y celulares y tablets Android de cualquier marca (Samsung, Motorola, Xiaomi, Huawei, Lenovo, TCL, Tecno, Infinix…), con Chrome, Samsung Internet, Firefox, Edge u otro navegador. Las pantallas grandes y las pequeñas se acomodan solas. Si un aparato muy antiguo no abre la página, actualice el navegador o use Chrome.</p>
+<p></p>
+<div class="consejo"><b>La primera vez:</b> en Windows, haga doble clic en <b>“Permitir el celular (una sola vez)”</b> (en la carpeta de Lumbrera) y toque <b>Sí</b>. Sin eso, Windows no deja que el celular se conecte. En Mac, toque <b>Permitir</b> cuando pregunte por la red (capítulo 1).</div>
+<img src="img/m29-celular.jpg" alt="Celular">
+<ol class="pasos">
+  <li><b>Código QR</b>: con el celular en el <b>mismo WiFi</b> que la compu, apúntele con la cámara y se abre el control <b>ya con el PIN puesto</b> (no hay que escribir nada).</li>
+  <li><b>Dirección</b>: si no usa la cámara (por ejemplo desde otra computadora), escríbala exacta en el navegador: Chrome, Safari, Edge o Firefox.</li>
+  <li><b>PIN</b>: si escribió la dirección a mano, escriba estos 4 números en el celular. Entra solo al poner el cuarto número. Si se equivoca, el celular le avisa en un segundo “PIN incorrecto”. Si cambia el PIN en la compu, el celular le pide el nuevo.</li>
+</ol>
+<div class="dos"><img class="chica" src="img/m29b-celular-pin.jpg" alt="PIN en el celular"><img class="chica" src="img/m29c-celular-control.jpg" alt="Control en el celular"></div>
+<p>El celular recuerda el PIN: la próxima vez entra directo. Abajo en el celular hay <b>6 pestañas</b>, como en la compu:</p>
+<table>
+<tr><td><b>▶ En vivo</b></td><td>Lo que se ve en la TV, <b>Anterior / Siguiente</b>, pantalla negra, quitar texto, bienvenida, logo, cinta, traducción en vivo e idiomas. Debajo, la <b>lista</b> de versículos o estrofas: toque una y sale en la TV. Si hay un video o música de fondo, aparecen sus botones (pausa, apagar suave, quitar y volumen − / +).</td></tr>
+<tr><td><b>📖 Biblia</b></td><td>Escriba la cita (“Juan 3:16”, “Salmo 23”) o unas palabras del versículo y toque <b>Ir</b>. Mientras escribe el nombre de un libro, salen los libros que coinciden: toque el suyo y después el capítulo. También puede tocar el libro de la lista. Luego elija el versículo en <b>En vivo</b>.</td></tr>
+<tr><td><b>🎵 Cantos</b></td><td>Escriba el nombre o una línea del canto. Sin escribir nada salen los cantados hace poco. Toque el canto y elija la estrofa en <b>En vivo</b>.</td></tr>
+<tr><td><b>📺 Videos</b></td><td>Busque en YouTube o pegue un enlace. <b>▶ Proyectar</b> lo pone en la TV; <b>🎵 De fondo</b> lo pone como música sin proyectar. Sin escribir nada salen los usados hace poco.</td></tr>
+<tr><td><b>📝 Textos</b></td><td>Textos rápidos (Bienvenidos, Oración, Ofrenda…), escribir un texto y proyectarlo, poner o quitar la cinta de anuncios y usar los anuncios guardados.</td></tr>
+<tr><td><b>🖼 Fondos</b></td><td>Toque un fondo y cambia en todas las pantallas.</td></tr>
+</table>
+<div class="dos"><img class="chica" src="img/m29d-cel-biblia.jpg" alt="Biblia en el celular"><img class="chica" src="img/m29e-cel-cantos.jpg" alt="Cantos en el celular"></div>
+<div class="dos"><img class="chica" src="img/m29f-cel-videos.jpg" alt="Videos en el celular"><img class="chica" src="img/m29g-cel-textos.jpg" alt="Textos en el celular"></div>
+<div class="dos"><img class="chica" src="img/m29h-cel-fondos.jpg" alt="Fondos en el celular"><div class="consejo">Lo que se configura una sola vez (estilos de letra, agregar cantos nuevos, descargar fondos, transmitir) se hace en la compu.</div></div>
+<h3>En tablet acostada o computadora</h3>
+<p>Cuando la pantalla es ancha, el control se acomoda solo: a la <b>izquierda</b> queda siempre <b>En vivo</b> (lo que se ve en la TV, Anterior / Siguiente y la lista de versículos o estrofas) y a la <b>derecha</b> las pestañas Biblia, Cantos, Videos, Textos y Fondos. Así se elige un capítulo o un canto sin dejar de ver lo que está en vivo. En la tablet parada se ve igual que en el celular, más grande.</p>
+<img src="img/m29i-tablet.jpg" alt="Control en tablet acostada">
+<p>Desde otra computadora también sirve el teclado: <b>→</b> o <b>espacio</b> = Siguiente, <b>←</b> = Anterior, <b>N</b> = pantalla negra, <b>Esc</b> = quitar texto.</p>
+<div class="consejo"><b>¿El celular se queda cargando?</b> Mire el cuadro de abajo en el panel de la compu. Si dice <b>“✅ El celular llegó a esta compu”</b>, la conexión está bien: revise el PIN. Si dice <b>“⚠ Ningún celular ha llegado”</b>, algo bloquea el camino: 1) haga doble clic otra vez en “Permitir el celular (una sola vez)” (también quita bloqueos escondidos de Windows); 2) si tiene antivirus con firewall (Norton, McAfee, Avast, ESET…), permita el puerto 7788; 3) use el WiFi principal, no el de invitados; 4) si aparecen varios números debajo de la dirección, toque otro y vuelva a escanear.</div>
+
+<!-- 16 -->
+<h2 id="musicos"><span class="num">15</span> Pantalla de los músicos</h2>
+<img src="img/m30-musicos.jpg" alt="Pantalla de músicos">
+<p>Con el botón <b>🎵</b> de arriba se abre una pantalla para los músicos: la <b>estrofa actual</b> en grande, la <b>siguiente</b> en amarillo, el <b>tono</b> del canto y la <b>hora</b>. Arrástrela al monitor de los músicos y doble clic para pantalla completa.</p>
+
+<!-- 16b -->
+<h2 id="autotune"><span class="num">16</span> Auto-tune para los cantantes</h2>
+<p>El Auto-tune corrige al instante la afinación de la voz: si el cantante se va un poco arriba o abajo de la nota, Lumbrera la lleva a la nota correcta. La voz sale de la consola por un cable, entra a la compu, se corrige y vuelve a la consola. El público oye la voz corregida; los cantantes, en sus monitores, siguen oyendo su voz normal.</p>
+<img src="img/m33-autotune.jpg" alt="Auto-tune">
+<ol class="pasos">
+  <li><b>🎤 Encender Auto-tune</b>: empieza a corregir. Arriba dice “Encendido” y el atraso aproximado de la voz corregida (normalmente 30 a 50 ms). Para apagar, toque el mismo botón.</li>
+  <li><b>La voz que llega</b>: la raya verde es el nivel (debe llegar más o menos a la mitad; si se pone roja, baje la ganancia de la interfaz). Al centro sale la <b>nota</b> que se está cantando (Do, Re, Mi… y debajo C, D, E…). La rayita blanca muestra cuánto se desvió: en el centro está afinado. <b style="color:#2f9a4a">Verde</b> = afinado; <b style="color:#b8860b">amarillo</b> = un poco desafinado; <b style="color:#d9682b">naranja</b> = bastante desafinado. Lo que sale por los parlantes ya va corregido.</li>
+  <li><b>Corregir la afinación</b>: quítele la marca para oír la voz tal cual, sin corregir, y comparar. La voz sigue sonando.</li>
+  <li><b>Fuerza</b>: <b>Suave</b> corrige despacio y respeta el vibrato; <b>Normal</b> es la recomendada para el culto; <b>Robot</b> lleva cada nota al centro al instante y suena “robótico” (el efecto de la radio).</li>
+  <li><b>Tono del canto</b>: <b>Todas las notas</b> sirve para cualquier canto y es lo más seguro. Si elige el tono (por ejemplo Sol), corrige más firme, porque solo usa las notas de ese tono. Pero tiene que ser el tono en que están tocando los músicos; si no, lleva la voz a notas equivocadas.</li>
+  <li><b>Usar el tono del canto en pantalla</b>: aparece cuando el canto proyectado tiene su tono anotado. Un toque y el Auto-tune usa ese tono. Confírmelo con los músicos: muchos cantos importados dicen “C” aunque se toquen en otro tono.</li>
+  <li><b>Entrada</b>: la interfaz de audio por donde llega la voz desde la consola. Debajo elija <b>Entrada 1</b>, <b>Entrada 2</b> o <b>1 y 2</b> para corregir a dos cantantes a la vez (cada uno por su entrada).</li>
+  <li><b>Salida</b>: por dónde vuelve la voz corregida a la consola (la misma interfaz). Más abajo: el <b>volumen de salida</b> y <b>“Encenderlo solo cada vez que abro Lumbrera”</b>, para que el Auto-tune arranque sin tocar nada.</li>
+  <li>Mientras el Auto-tune está encendido, arriba aparece <b>🎤 Auto-tune</b> en verde. Tóquelo para volver a esta pestaña desde cualquier parte.</li>
+</ol>
+
+<h3 style="break-before:page">Cómo conectarlo a la consola (Spirit LX7)</h3>
+<p>Necesita una <b>interfaz de audio USB</b> de 2 entradas y 2 salidas (por ejemplo Behringer UMC202HD o Focusrite Scarlett 2i2) y <b>3 cables de plug 6,3 mm</b> (uno por cantante, más dos de vuelta). Se conecta una sola vez.</p>
+<img src="img/m34-consola-atras.jpg" alt="Consola por detrás">
+<ol class="pasos">
+  <li><b>DIRECT</b> (fila de abajo, atrás): la salida <b>DIRECT</b> del canal del cantante va a la <b>Entrada 1</b> de la interfaz. Solo los canales 1 a 16 tienen DIRECT, así que el micrófono del cantante debe estar en uno de esos canales. Un segundo cantante va a la <b>Entrada 2</b>.</li>
+  <li><b>STEREO-2</b> (arriba en el centro, atrás): las <b>salidas 1 y 2</b> de la interfaz van a <b>STEREO-2 LEFT y RIGHT</b>. Si STEREO-2 ya está ocupado, use <b>RET-1</b> (a su izquierda).</li>
+</ol>
+<img src="img/m35-consola-arriba.jpg" alt="Consola por arriba">
+<ol class="pasos" start="3" style="counter-reset:n 2">
+  <li><b>DIR.PRE</b> del canal del cantante: déjelo <b>sin presionar</b>. Así la salida DIRECT sale después del fader y el fader del cantante sigue manejando su volumen, como siempre.</li>
+  <li><b>MIX</b> del canal del cantante: <b>suéltelo</b> (que quede arriba). Así al público no le llega la voz sin corregir; le llega solo la corregida por STEREO 2. Los monitores no cambian: siguen recibiendo la voz por los AUX, sin atraso.</li>
+  <li><b>STEREO 2</b>: presione el botón de la derecha (<b>3-4 ▲ / MIX ▼</b>; presionado = va al MIX) y suba <b>LEVEL</b> hasta que la voz suene igual que antes.</li>
+</ol>
+<div class="ojo"><b>⚠ Si la compu se traba o se apaga</b>, presione otra vez <b>MIX</b> en el canal del cantante y la voz vuelve al instante, sin Auto-tune. Al terminar de usar el Auto-tune, deje MIX presionado en el canal del cantante como estaba.</div>
+<div class="consejo"><b>Consejos:</b> pruébelo en el ensayo, no por primera vez en el culto. Empiece con <b>Normal</b> y <b>Todas las notas</b>. No use el micrófono de la compu como entrada (se acopla). Si la compu tiene entrada de línea (azul) y salida (verde), sirven en lugar de la interfaz, pero con la interfaz suena mejor y con menos atraso.</div>
+
+<!-- 17 -->
+<h2 id="teclado"><span class="num">17</span> Atajos del teclado</h2>
+<table>
+<tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Espacio</kbd></td><td>Siguiente versículo o estrofa</td></tr>
+<tr><td><kbd>←</kbd> <kbd>↑</kbd></td><td>Anterior</td></tr>
+<tr><td><kbd>1</kbd> … <kbd>9</kbd></td><td>Ir a esa estrofa (cantos)</td></tr>
+<tr><td><kbd>N</kbd></td><td>Pantalla negra (y volver)</td></tr>
+<tr><td><kbd>C</kbd> o <kbd>Esc</kbd></td><td>Quitar el texto (queda el fondo)</td></tr>
+<tr><td><kbd>F2</kbd> / <kbd>F3</kbd> / <kbd>F4</kbd></td><td>Ir a Biblia / Cantos / Videos</td></tr>
+<tr><td><kbd>L</kbd></td><td>Logo en la esquina</td></tr>
+<tr><td><kbd>W</kbd></td><td>Pantalla de bienvenida</td></tr>
+<tr><td><kbd>I</kbd></td><td>Quitar todos los idiomas</td></tr>
+<tr><td><kbd>S</kbd></td><td>Traducción en vivo (encender / apagar)</td></tr>
+<tr><td>Doble clic en una pantalla</td><td>Pantalla completa</td></tr>
+</table>
+<img src="img/m31-ayuda.jpg" alt="Ayuda">
+<p>El botón <b>?</b> muestra estos atajos en cualquier momento. <b>Este manual</b> y <b>“Acerca de Lumbrera”</b> se abren con los botones pequeños de abajo de la barra izquierda (Manual y Acerca de).</p>
+
+<!-- 18 -->
+<h2 id="problemas"><span class="num">18</span> Si algo no funciona</h2>
+<table>
+<tr><td><b>YouTube no busca</b></td><td>Revise el internet y que Lumbrera se abrió con <b>“Abrir Lumbrera”</b>. Si aun así no busca, toque “Buscar en YouTube y pegar el enlace aquí”, copie el enlace del video y péguelo en el buscador.</td></tr>
+<tr><td><b>YouTube no reproduce</b></td><td>Abra Lumbrera con <b>“Abrir Lumbrera”</b> (el del engranaje). Si un video en particular no sale, use “Abrir en YouTube” o elija otro video del mismo canto.</td></tr>
+<tr><td><b>Veo un botón o algo viejo</b></td><td>Arriba debe decir la versión más nueva. Si no, está abriendo una carpeta vieja: abra la carpeta nueva y haga un acceso directo nuevo.</td></tr>
+<tr><td><b>El celular no abre o se queda cargando</b></td><td>Mire el aviso en el panel 📱 de la compu (capítulo 14). En <b>Windows</b>, haga doble clic otra vez en “Permitir el celular (una sola vez)”; en <b>Mac</b>, revise el firewall (fila de abajo). Permita el puerto 7788 en su antivirus. El celular debe estar en el mismo WiFi principal (no en datos ni en WiFi de invitados). Pruebe las otras direcciones del panel.</td></tr>
+<tr><td><b>La traducción en vivo no escribe</b></td><td>Mire el cuadro de estado: si la barrita verde no se mueve, no llega sonido (revise el cable; en <b>Windows</b>: Configuración de sonido → Entrada; en <b>Mac</b>: Ajustes del Sistema → Sonido → Entrada). Si dice “permiso”, toque el candado arriba → Micrófono → Permitir. Necesita internet.</td></tr>
+<tr><td><b>No aparece la traducción</b></td><td>Encienda EN o FR. La primera vez necesita internet; después queda guardada.</td></tr>
+<tr><td><b>El Auto-tune no se oye</b></td><td>Revise que arriba diga “Encendido” y que la raya verde se mueva al cantar. Si no se mueve: revise el cable DIRECT y la Entrada elegida. Si se mueve pero no se oye: revise la Salida elegida, el botón MIX de STEREO 2 (presionado) y su LEVEL (capítulo 16).</td></tr>
+<tr><td><b>La voz suena doble o con eco</b></td><td>Al público le llegan las dos voces (la normal y la corregida). Suelte el botón <b>MIX</b> del canal del cantante.</td></tr>
+<tr><td><b>Se fue la voz del cantante</b></td><td>La compu se trabó o se apagó el Auto-tune: presione <b>MIX</b> en el canal del cantante y la voz vuelve al instante.</td></tr>
+<tr><td><b>La TV corta los bordes</b></td><td>Estilo → Pantalla y TV → suba “Zona segura para TV”.</td></tr>
+<tr><td><b>La compu va lenta</b></td><td>Use fondos de foto o color en vez de los de movimiento, y active “Modo liviano” en Estilo.</td></tr>
+<tr><td><b>En Windows no abre “Abrir Lumbrera”</b></td><td>Revise que el antivirus no bloquee PowerShell (es el que inicia el servidor). Si pregunta por el Firewall, toque Permitir. Si aun así no abre, vuelva a descomprimir el zip en una carpeta nueva.</td></tr>
+<tr><td><b>En Mac no abre o dice que no se puede abrir</b></td><td>Clic derecho en “Abrir Lumbrera (Mac o Linux)” → Abrir. Si no abre, revise que tenga <b>Python 3</b> instalado (python.org).</td></tr>
+<tr><td><b>En Mac el celular no se conecta</b></td><td>Vaya a Ajustes del Sistema → Red → Firewall y permita las conexiones de <b>Python</b> (solo Mac). Luego cierre Lumbrera y ábralo otra vez. Si la compu tiene otro firewall, permita el puerto 7788.</td></tr>
+<tr><td><b>En Mac la traducción en vivo es lenta o no funciona</b></td><td>Use <b>Google Chrome</b> (no Safari ni Firefox). Mire el cuadro de estado: “⚡ traductor rápido” es lo ideal.</td></tr>
+<tr><td><b>YouTube o el celular no funcionan y Lumbrera se ve bien</b></td><td>Está abierto sin el servidor: ciérrelo y ábralo con “Abrir Lumbrera” (Windows) o “Abrir Lumbrera (Mac o Linux)” (Mac o Linux). No abra el archivo Lumbrera.html directamente.</td></tr>
+<tr><td><b>Perdí mis cantos o ajustes</b></td><td>Se guardan en el navegador. Use “Restaurar copia” con la copia que descargó (Estilo → Copia de seguridad).</td></tr>
+</table>
+
+<h2 class="sin-salto" id="acerca" style="break-before:page"><span class="num">♥</span> Acerca de Lumbrera</h2>
+<img src="img/m32-acerca.jpg" alt="Acerca de">
+<p>Toque <b>Acerca de</b> (abajo de la barra izquierda) o el nombre <b>Lumbrera</b> (arriba a la izquierda) para leer la historia del programa, en español, inglés y francés.</p>
+
+<div class="pie">
+  <p><b>Lumbrera</b> — creado por <b>Kenani Habacuc Abraham Castellon</b>, nicaragüense por gracia de Dios.<br>
+  Sugerencias y mejoras: <b>khcaste@gmail.com</b></p>
+  <p><i>«Así alumbre vuestra luz delante de los hombres…» — Mateo 5:16</i><br>A Dios sea toda la gloria.</p>
+</div>
+</div>
+</body>
+</html>

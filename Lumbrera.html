@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumbrera · Proyección para la iglesia</title>
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="app/estilo.css">
+<script>window.LUMBRERA_DATOS={biblias:[],cancioneros:[]};window.LUMBRERA={biblia:function(b){LUMBRERA_DATOS.biblias.push(b)},cancioneros:function(c){LUMBRERA_DATOS.cancioneros=c}};</script>
+<script defer src="datos/biblia-rv1960.js"></script>
+<script defer src="datos/cancioneros.js"></script>
+<script defer src="datos/fondos.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="marca" title="Acerca de Lumbrera">
+    <svg viewBox="0 0 24 24" class="logo"><path d="M12 2c2.5 3 4 5.2 4 7.3A4 4 0 0 1 12 13.5a4 4 0 0 1-4-4.2C8 7.2 9.5 5 12 2z" fill="currentColor"/><path d="M6 15h12l-1.2 3.5a2 2 0 0 1-1.9 1.5H9.1a2 2 0 0 1-1.9-1.5L6 15z" fill="currentColor" opacity=".55"/><rect x="9" y="20.6" width="6" height="1.4" rx=".7" fill="currentColor" opacity=".55"/></svg>
+    <div><b>Lumbrera</b><small>“Lámpara es a mis pies tu palabra” · Sal 119:105<span class="ver">· versión 52</span></small></div>
+  </div>
+  <div class="top-acciones">
+    <span id="indVivo" class="ind-vivo oculto"></span>
+    <button id="indAfin" class="ind-afin oculto" title="El Auto-tune está encendido: toque para verlo">🎤 Auto-tune</button>
+    <span id="estadoVisor" class="estado off">Proyector cerrado</span>
+    <button id="btnTraduccion" class="btn" title="Abre otra pantalla que muestra solo lo que predica el pastor, traducido (EN, FR…). Versículos y cantos siguen en la pantalla de proyección. Arrástrela a la TV de los que no hablan español.">🌐 Pantalla de traducción</button>
+    <button id="btnVersTrad" class="btn" title="Traduce también los versículos y cantos que salen en la pantalla de proyección, a los idiomas encendidos (EN, FR…). No abre ventana nueva. Tóquelo otra vez para dejarlos solo en español.">📖 Traducir versículos</button>
+    <button id="btnAbrirVisor" class="btn primario" title="Abre la ventana que ve el público: arrástrela a la pantalla del público y póngala en pantalla completa">Pantalla de proyección</button>
+    <button id="btnMusicos" class="btn icono" title="Abre una pantalla para los músicos: letra actual, siguiente, tono y hora">🎵</button>
+    <button id="btnCelular" class="btn icono" title="Manejar Lumbrera desde el celular por WiFi">📱</button>
+    <button id="btnIdiomaUI" class="btn" title="Idioma de Lumbrera · Language · Langue">🌐 ES</button>
+    <button id="btnAyuda" class="btn icono" title="Ayuda y atajos de teclado">?</button>
+  </div>
+</header>
+
+<main class="app">
+  <nav class="menu" id="menu">
+    <button data-tab="biblia" class="activo"><svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5v-17z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 21.5A2.5 2.5 0 0 1 7.5 19H19v3H7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v8M9 9h6" stroke="currentColor" stroke-width="1.8"/></svg><span>Biblia</span></button>
+    <button data-tab="cantos"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Cantos</span></button>
+    <button data-tab="video"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span>Videos</span></button>
+    <button data-tab="texto"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span>Anuncios</span></button>
+    <button data-tab="transmitir"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.2 15.8a5.4 5.4 0 0 1 0-7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 18.6a9.4 9.4 0 0 1 0-13.2M18.6 5.4a9.4 9.4 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Transmitir</span></button>
+    <button data-tab="afinador"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.5 9.5v3M20.5 8v6M22.5 10v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Auto-tune</span></button>
+    <button data-tab="fondos"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/></svg><span>Fondos</span></button>
+    <button data-tab="ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Estilo</span></button>
+    <div class="menu-pie">
+      <button id="pieManual" class="pie-btn" title="Manual de Lumbrera con imágenes"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.3 5.2 7.9 4.6 4 4.7v13.6c3.9-.1 6.3.5 8 1.8 1.7-1.3 4.1-1.9 8-1.8V4.7c-3.9-.1-6.3.5-8 1.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.5v13.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Manual</span></button>
+      <button id="pieAcerca" class="pie-btn" title="Acerca de Lumbrera · About · À propos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.1" fill="currentColor"/></svg><span>Acerca de</span></button>
+    </div>
+  </nav>
+
+  <section class="contenido">
+
+    <!-- INICIO -->
+    <div class="tab" id="tab-inicio">
+      <div class="tres-col">
+        <div class="tarjeta">
+          <h3>Pantalla de bienvenida</h3>
+          <div class="seg chico" id="bvModo"><button data-v="imagen">Imagen de la iglesia</button><button data-v="diseno">Logo y textos</button></div>
+          <div id="bvImagenOps">
+            <div class="mini-prev" id="bvPrev"></div>
+            <div class="fila"><label class="btn">Cambiar imagen…<input id="bvArchivo" type="file" accept="image/*" hidden></label><button class="btn" id="bvOriginal">Usar la original</button></div>
+          </div>
+          <div id="bvDisenoOps">
+            <label class="nota">Título</label><input id="bvTitulo" class="campo">
+            <label class="nota">Texto (horarios, lema…)</label><textarea id="bvTexto" class="campo" rows="4"></textarea>
+            <label class="interruptor"><input type="checkbox" id="bvLogo"> Mostrar el logo grande arriba</label>
+          </div>
+          <div class="fila"><button class="btn enviar" id="bvEnviar">▶ Mostrar bienvenida</button></div>
+        </div>
+        <div class="tarjeta">
+          <h3>Logo de la iglesia</h3>
+          <div class="mini-prev logo" id="lgPrev"></div>
+          <div class="fila"><label class="btn">Cambiar logo…<input id="lgArchivo" type="file" accept="image/*" hidden></label><button class="btn" id="lgOriginal">Usar el original</button></div>
+          <div class="fila"><button class="btn enviar" id="lgEnviar">▶ Mostrar / ocultar logo</button></div>
+          <details class="mas-vivo"><summary>Opciones del logo (esquina, tamaño…)</summary><div id="lgControles"></div></details>
+        </div>
+        <div class="tarjeta">
+          <h3>Avisos de cortesía</h3>
+          <p class="nota">Un toque y salen en la pantalla. Puede cambiarlos, agregar o quitar.</p>
+          <div class="seg chico" id="avModo"><button data-v="pantalla">En pantalla completa</button><button data-v="cinta">En la cinta</button></div>
+          <div id="avLista" class="lista-simple" style="margin-top:10px"></div>
+          <div class="fila"><input id="avNuevo" class="campo" placeholder="Nuevo aviso…"><button class="btn" id="avAgregar">+ Agregar</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PALABRA -->
+    <div class="tab" id="tab-palabra">
+      <div class="seg" id="paSec" style="flex:none"><button data-v="franja" class="activo">Franja del predicador</button><button data-v="bosquejo">Bosquejo de la predicación</button><button data-v="responsiva">Lectura responsiva</button></div>
+      <div class="pa-sec" id="pa-franja">
+        <div class="dos-col">
+          <div class="tarjeta">
+            <h3>Datos</h3>
+            <label class="nota">Nombre</label><input id="frNombre" class="campo" list="frLista" placeholder="Ej.: Juan Pérez">
+            <datalist id="frLista"></datalist>
+            <label class="nota">Cargo</label><input id="frCargo" class="campo" placeholder="Ej.: Pastor · Evangelista · Hermano">
+            <label class="nota">Tema del mensaje</label><input id="frTema" class="campo" placeholder="Ej.: La fe que vence al mundo">
+            <div class="fila"><button class="btn enviar" id="frEnviar">▶ Mostrar franja</button><button class="btn" id="frQuitar">Ocultar</button><button class="btn" id="frGuardar">Guardar predicador</button></div>
+            <p class="nota">Tecla <b>F</b> también la muestra u oculta.</p>
+          </div>
+          <div class="tarjeta"><h3>Apariencia de la franja</h3><div id="frControles"></div></div>
+        </div>
+      </div>
+      <div class="pa-sec oculto" id="pa-bosquejo">
+        <div class="can-cuerpo">
+          <div class="tarjeta bq-edit">
+            <div class="fila" style="margin-top:0"><input id="bqTitulo" class="campo" placeholder="Título del mensaje"><select id="bqGuardados" class="campo"><option value="">Bosquejos guardados…</option></select></div>
+            <p class="nota">Escriba cada punto separado por una <b>línea en blanco</b>. Si un punto es una cita (ej.: <b>Juan 3:16</b> o <b>Ro 8:28-30</b>) se muestra el versículo. Empiece con <b>#</b> para un título grande.</p>
+            <textarea id="bqTexto" class="campo" rows="12" placeholder="# La fe que vence&#10;&#10;1 Juan 5:4&#10;&#10;1. La fe nace de Dios&#10;&#10;2. La fe se demuestra en obediencia&#10;&#10;Hebreos 11:6"></textarea>
+            <div class="fila"><label class="btn">+ Imágenes (diapositivas)<input id="bqImagenes" type="file" accept="image/*" multiple hidden></label><button class="btn" id="bqGuardar">Guardar</button><button class="btn peligro" id="bqBorrar">Borrar</button><button class="btn enviar" id="bqEnviar">▶ Proyectar desde el inicio</button></div>
+            <p class="nota">¿Tiene un PowerPoint? En PowerPoint use <b>Archivo → Exportar → JPEG</b> y agregue esas imágenes aquí.</p>
+          </div>
+          <div class="can-detalle" id="bqDiapos"><div class="vacio">Escriba el bosquejo y aquí aparecen las diapositivas.</div></div>
+        </div>
+      </div>
+      <div class="pa-sec oculto" id="pa-responsiva">
+        <div class="can-cuerpo">
+          <div class="tarjeta">
+            <label class="nota">Cita bíblica (los versículos se alternan solos)</label>
+            <div class="fila" style="margin-top:4px"><input id="rsCita" class="campo" placeholder="Ej.: Salmo 136:1-9"><button class="btn" id="rsDesdeCita">Preparar</button></div>
+            <label class="nota" style="margin-top:12px;display:block">O escriba la lectura: <b>L:</b> para quien dirige y <b>T:</b> para todos</label>
+            <textarea id="rsTexto" class="campo" rows="8" placeholder="L: Alabad a Jehová, porque él es bueno&#10;T: Porque para siempre es su misericordia"></textarea>
+            <div class="fila"><button class="btn" id="rsDesdeTexto">Preparar</button><button class="btn enviar" id="rsEnviar">▶ Proyectar desde el inicio</button></div>
+            <div id="rsControles"></div>
+          </div>
+          <div class="can-detalle" id="rsDiapos"><div class="vacio">Prepare una lectura y aquí aparecen las partes.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFRENDA Y ORACIÓN -->
+    <div class="tab" id="tab-ofrenda">
+      <div class="tres-col">
+        <div class="tarjeta">
+          <h3>Ofrenda</h3>
+          <label class="nota">Título</label><input id="ofTitulo" class="campo">
+          <label class="nota">Versículo (cita o texto)</label><input id="ofCita" class="campo" placeholder="Ej.: 2 Corintios 9:7">
+          <label class="nota">Datos para ofrendar (banco, cuenta, nombre…)</label><textarea id="ofDatos" class="campo" rows="4"></textarea>
+          <label class="nota">Código QR (imagen de su banco o app)</label>
+          <div class="fila" style="margin-top:4px"><div class="mini-prev qr" id="ofQrPrev"></div><label class="btn">Elegir imagen…<input id="ofQr" type="file" accept="image/*" hidden></label><button class="btn" id="ofQrQuitar">Quitar</button></div>
+          <div class="fila"><button class="btn enviar" id="ofEnviar">▶ Mostrar ofrenda</button><button class="btn" id="ofSoloVers">Solo el versículo</button></div>
+        </div>
+        <div class="tarjeta">
+          <h3>Motivos de oración</h3>
+          <div class="seg chico" id="orModo"><button data-v="lista">Todos en una pantalla</button><button data-v="uno">Uno por pantalla</button></div>
+          <div id="orLista" class="lista-simple" style="margin-top:10px"></div>
+          <div class="fila"><input id="orNuevo" class="campo" placeholder="Ej.: Por la salud de la hna. María"><button class="btn" id="orAgregar">+</button></div>
+          <div class="fila"><button class="btn enviar" id="orEnviar">▶ Proyectar motivos</button></div>
+        </div>
+        <div class="tarjeta">
+          <h3>Cumpleaños</h3>
+          <div id="cuLista" class="lista-simple"></div>
+          <div class="fila"><input id="cuNombre" class="campo" placeholder="Nombre"><input id="cuFecha" class="campo corto" placeholder="dd/mm" style="width:84px"><button class="btn" id="cuAgregar">+</button></div>
+          <div class="fila"><select id="cuMes" class="campo"></select></div>
+          <div class="fila"><button class="btn enviar" id="cuEnviar">▶ Mostrar en pantalla</button><button class="btn" id="cuCinta">Enviar a la cinta</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIBLIA -->
+    <div class="tab activo" id="tab-biblia">
+      <div class="barra">
+        <div class="bib-busca">
+          <input id="bibRef" class="campo grande" placeholder="Libro y cita: Juan 3:16 · Salmos 23 · 1 Corintios 13:4-7" autocomplete="off" spellcheck="false">
+          <div id="bibSug" class="sugerencias oculto"></div>
+        </div>
+        <button id="bibEnviar" class="btn enviar" title="Enviar la cita a la pantalla de proyección">▶ Proyectar</button>
+        <select id="bibVersion" class="campo" title="Versión"></select>
+        <button id="bibVersiones" class="btn" title="Agregar versiones de la Biblia y elegir una versión paralela">Versiones…</button>
+      </div>
+      <div class="barra bib-frase">
+        <input id="bibFrase" class="campo" placeholder="🔎 Buscar una frase o palabra en toda la Biblia: “el Señor es mi pastor”" autocomplete="off" spellcheck="false">
+        <button id="bibFraseBtn" class="btn" title="Buscar en toda la Biblia (Enter)">Buscar frase</button>
+        <button id="bibFraseX" class="btn mini oculto" title="Borrar la búsqueda">✕</button>
+      </div>
+      <div class="bib-cuerpo">
+        <div class="bib-libros" id="bibLibros"></div>
+        <div class="bib-derecha">
+          <div class="bib-titulo"><h2 id="bibTitulo">Elija un libro</h2><div id="bibCaps" class="caps"></div></div>
+          <div id="bibVersos" class="versos"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANTOS -->
+    <div class="tab" id="tab-cantos">
+      <div class="barra">
+        <input id="canBuscar" class="campo grande" placeholder="Buscar canto por título o por una frase de la letra" autocomplete="off">
+        <button id="canEnviar" class="btn enviar" title="Proyectar el primer canto encontrado">▶ Proyectar</button>
+        <select id="canLibro" class="campo"></select>
+        <button id="canNuevo" class="btn">+ Nuevo</button>
+        <details class="menu-mas"><summary class="btn">Más ▾</summary><div class="menu-lista">
+          <button id="canImportar" class="btn">Importar cantos</button>
+          <button id="canHistorial" class="btn" title="Qué cantos se usaron cada día">Historial de cantos</button>
+        </div></details>
+      </div>
+      <div class="can-cuerpo">
+        <div class="can-lista" id="canLista"></div>
+        <div class="can-detalle" id="canDetalle"><div class="vacio">Elija un canto de la lista.<br><small>Cada estrofa se convierte en una diapositiva.</small></div></div>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="tab" id="tab-video">
+      <div id="avisoArchivo" class="alerta oculto">Abrió Lumbrera directamente desde el archivo. Para que YouTube funcione en la pantalla de proyección, ciérrelo y ábralo con <b>“Abrir Lumbrera.bat”</b>.</div>
+      <div class="barra">
+        <input id="ytBuscar" class="campo grande" placeholder="Buscar en YouTube… o pegar un enlace de YouTube" autocomplete="off">
+        <button id="ytEnviar" class="btn enviar" title="Reproducir el enlace pegado o el primer resultado">▶ Reproducir</button>
+        <button id="ytBtnBuscar" class="btn">Buscar</button>
+        <button id="ytRecientes" class="btn oculto">Historial</button>
+        <label class="btn">Video de la compu…<input id="vidArchivo" type="file" accept="video/*" hidden></label>
+      </div>
+      <div id="ytControles" class="reproductor oculto">
+        <div class="rep-info"><b id="repTitulo"></b><span class="nota" id="repDetalle"></span></div>
+        <input type="range" id="vidBarra" min="0" max="1000" value="0" class="rango">
+        <span id="vidTiempo" class="nota"></span>
+        <button id="repPlay" class="btn">⏯ Pausa / Seguir</button>
+        <button id="repInicio" class="btn">⏮ Desde el inicio</button>
+        <label class="nota rep-vol">Volumen <input type="range" id="vidVol" min="0" max="1" step="0.05" value="1"></label>
+        <button id="repYoutube" class="btn oculto" title="Si un video no se reproduce en la pantalla: lo abre directo en YouTube para arrastrarlo a las TVs">Abrir en YouTube</button>
+        <button id="repQuitar" class="btn peligro">Quitar video</button>
+      </div>
+      <div class="vid-cuerpo">
+        <div id="ytResultados" class="yt-res"></div>
+        <aside class="yt-hist">
+          <div class="yt-hist-cab"><b>Historial de YouTube</b><span class="nota" id="yhCuenta"></span></div>
+          <input id="yhBuscar" class="campo" placeholder="Buscar en el historial…" autocomplete="off">
+          <div class="seg chico" id="yhFiltro"><button data-v="todos">Todos</button><button data-v="fav">★ Favoritos</button></div>
+          <div id="yhLista"></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ANUNCIOS -->
+    <div class="tab" id="tab-texto">
+      <div class="dos-col">
+        <div class="tarjeta">
+          <h3>Cinta de anuncios <span class="etiqueta">corre abajo de la pantalla</span></h3>
+          <p class="nota">El texto pasa de derecha a izquierda en la parte de abajo de las TVs, encima de lo que se esté mostrando (versículos, cantos o solo el fondo).</p>
+          <textarea id="cinTexto" class="campo" rows="4" placeholder="Ej.: Reunión de jóvenes el sábado a las 6 pm · Ayuno congregacional el viernes · Bienvenidos a los visitantes"></textarea>
+          <p class="nota">Si escribe varias líneas, cada línea es un anuncio y se separan con ✦.</p>
+          <label class="opcion">Velocidad <input type="range" id="cinVel" min="1" max="10" step="1"><output id="cinVelV"></output></label>
+          <label class="opcion">Color de la cinta <input type="color" id="cinColor"></label>
+          <label class="opcion">Tamaño de la cinta <input type="range" id="cinTam" min="2.5" max="12" step="0.5"><output id="cinTamV"></output></label>
+          <div class="fila"><button class="link" id="cinMas">Más opciones de la cinta (letra, colores, posición, etiqueta…) →</button></div>
+          <div class="fila">
+            <button id="cinMostrar" class="btn enviar">▶ Enviar cinta a la pantalla</button>
+            <button id="cinQuitar" class="btn">Quitar cinta</button>
+            <button id="cinGuardar" class="btn">Guardar anuncio</button>
+          </div>
+          <h3 style="margin-top:22px">Anuncios guardados</h3>
+          <p class="nota">Toque uno para ponerlo en la cinta. Marque varios para que pasen todos juntos.</p>
+          <div id="txtGuardados" class="lista-simple"></div>
+          <div class="fila"><button id="cinVarios" class="btn">Pasar los marcados</button></div>
+        </div>
+        <div class="tarjeta">
+          <h3>Texto en pantalla completa</h3>
+          <input id="txtTitulo" class="campo" placeholder="Título pequeño (opcional)">
+          <textarea id="txtCuerpo" class="campo" rows="3" placeholder="Texto grande en el centro de la pantalla…"></textarea>
+          <div class="fila"><button id="txtProyectar" class="btn enviar">▶ Enviar a la pantalla</button><label class="interruptor" style="margin:0"><input type="checkbox" id="txtVivo"> Actualizar mientras escribo</label></div>
+          <h3 style="margin-top:18px">Rápidos</h3>
+          <div class="fila wrap" id="txtRapidos"></div>
+          <h3 style="margin-top:22px">Cuenta regresiva</h3>
+          <p class="nota">Útil antes de empezar el culto.</p>
+          <div class="fila">
+            <input id="crMin" type="number" min="1" max="120" value="5" class="campo corto"> <span>minutos</span>
+            <input id="crTexto" class="campo" value="El culto empieza en">
+          </div>
+          <div class="fila"><button id="crIniciar" class="btn enviar">▶ Iniciar en la pantalla</button><button id="crParar" class="btn">Detener</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FONDOS -->
+    <div class="tab" id="tab-transmitir">
+      <div class="tres-col trans">
+        <div class="tarjeta">
+          <h3>1 · Transmitir en vivo</h3>
+          <p class="nota">Lumbrera maneja <b>OBS Studio</b> (gratis, obsproject.com), que es el programa que envía el video a <b>Facebook, YouTube, Instagram, TikTok</b> y otros. Lo prepara una sola vez (ver paso 3) y después se transmite desde aquí.</p>
+          <div class="tr-estado" id="trEstado">Sin conectar</div>
+          <div class="tr-reloj" id="trReloj"></div>
+          <div class="fila"><button class="btn enviar grande" id="trTransmitir" disabled>🔴 Empezar a transmitir</button></div>
+          <div class="fila"><button class="btn" id="trGrabar" disabled>⏺ Grabar en la compu</button></div>
+          <h4>Escenas de OBS</h4>
+          <div class="tr-escenas" id="trEscenas"></div>
+          <details class="mas-vivo"><summary>Conexión con OBS</summary>
+            <div class="ctl"><label>Dirección</label><div class="ctl-v"><input class="campo" id="trObsUrl" spellcheck="false"></div></div>
+            <div class="ctl"><label>Contraseña (la de OBS)</label><div class="ctl-v"><input class="campo" id="trObsClave" type="password" autocomplete="off"></div></div>
+            <div class="fila"><button class="btn" id="trConectar">Conectar</button></div>
+          </details>
+        </div>
+        <div class="tarjeta">
+          <h3>2 · Versículos y traducción en la transmisión</h3>
+          <p class="nota">Una “capa” transparente que OBS pone encima de la cámara: muestra el versículo, el canto y la traducción en vivo, como en la TV.</p>
+          <label class="interruptor"><input type="checkbox" id="trCapa"> Enviar a la transmisión lo que se proyecta</label>
+          <div class="seg chico" id="trModo"><button data-v="abajo">Franja abajo</button><button data-v="completo">Pantalla completa</button><button data-v="subtitulos">Solo traducción en vivo</button></div>
+          <label class="interruptor"><input type="checkbox" id="trIdiomas"> Incluir las traducciones (EN, FR…)</label>
+          <div class="url-grande" id="trUrl"></div>
+          <div class="fila"><button class="btn" id="trCopiar">Copiar dirección</button><button class="btn" id="trAbrirCapa">Ver cómo se ve</button></div>
+          <p class="nota oculto" id="trCapaAviso">⚠ Abra Lumbrera con “Abrir Lumbrera” para usar la capa.</p>
+          <h4 style="margin-top:14px">Sin OBS</h4>
+          <div class="fila"><button class="btn" id="trAudio">⏺ Grabar audio de la prédica</button></div>
+          <p class="nota">Graba lo que entra por el micrófono o el cable de la consola y lo guarda en Descargas.</p>
+        </div>
+        <div class="tarjeta">
+          <h3>3 · Preparar (una sola vez)</h3>
+          <ol class="tr-pasos">
+            <li>Instale <b>OBS Studio</b> desde <b>obsproject.com</b>.</li>
+            <li>En OBS: <b>Herramientas → Ajustes del servidor WebSocket</b> → marque <b>Activar</b>. Copie la contraseña y péguela en “Conexión con OBS” (tarjeta 1).</li>
+            <li>En OBS, en <b>Fuentes</b> toque <b>+</b>:
+              <ul><li><b>Dispositivo de captura de video</b> = la cámara.</li>
+              <li><b>Navegador</b> → pegue la dirección de la tarjeta 2, ancho 1920, alto 1080 = la capa de Lumbrera.</li>
+              <li><b>Captura de entrada de audio</b> = el cable de la consola (el mismo de la traducción en vivo).</li></ul></li>
+            <li><b>Facebook:</b> en facebook.com/live/producer elija “Software de transmisión” y copie la <b>clave</b>. <b>YouTube:</b> en studio.youtube.com → Crear → Emitir en directo → copie la <b>clave</b>.</li>
+            <li>En OBS: <b>Ajustes → Emisión</b> → elija Facebook Live o YouTube y pegue la clave.</li>
+            <li><b>Para varias redes a la vez</b> (Facebook + YouTube): use <b>restream.io</b> (gratis) en Ajustes → Emisión, o el complemento “Multiple RTMP” de OBS.</li>
+          </ol>
+          <p class="nota">Si la compu es lenta, en OBS: Ajustes → Salida → Codificador “Hardware” si aparece, y Video → 1280×720 a 30 fps.</p>
+        </div>
+      </div>
+    </div>
+    <!-- AUTO-TUNE -->
+    <div class="tab" id="tab-afinador">
+      <div class="tres-col trans afin">
+        <div class="tarjeta">
+          <h3>🎤 Auto-tune para los cantantes</h3>
+          <p class="nota">Corrige al instante la afinación de la voz: si el cantante se va un poco arriba o abajo, Lumbrera la lleva a la nota correcta. La voz entra a la compu por un cable desde la consola y vuelve corregida a la consola.</p>
+          <div class="tr-estado" id="afEstado"><span id="afEstadoTxt">Apagado</span> <b id="afAtraso"></b></div>
+          <div class="fila"><button class="btn enviar grande" id="afEncender">🎤 Encender Auto-tune</button></div>
+          <div id="afVoces"></div>
+          <label class="interruptor"><input type="checkbox" id="afCorregir"> Corregir la afinación</label>
+          <p class="nota">Quítele la marca para oír la voz tal cual y comparar (la voz sigue sonando).</p>
+        </div>
+        <div class="tarjeta">
+          <h3>Ajustes</h3>
+          <h4>Fuerza</h4>
+          <div class="seg chico" id="afFuerza"><button data-v="suave">Suave</button><button data-v="normal">Normal</button><button data-v="robot">Robot (efecto)</button></div>
+          <p class="nota" id="afFuerzaNota"></p>
+          <h4>Tono del canto</h4>
+          <div class="seg chico af-tonos" id="afTono"></div>
+          <div class="seg chico" id="afEscala"><button data-v="mayor">Mayor</button><button data-v="menor">Menor</button></div>
+          <div class="fila"><button class="btn oculto" id="afTonoCanto"><span>Usar el tono del canto en pantalla:</span> <b id="afTonoCantoN"></b></button></div>
+          <p class="nota">“Todas las notas” sirve para cualquier canto. Si elige el tono, corrige más firme, pero tiene que ser el tono en que están tocando los músicos.</p>
+          <h4>Entrada y salida</h4>
+          <div class="ctl"><label>Entrada (viene de la consola)</label><div class="ctl-v"><select class="campo" id="afEntrada"></select></div></div>
+          <div class="seg chico" id="afCanal"><button data-v="0">Entrada 1</button><button data-v="1">Entrada 2</button><button data-v="2">1 y 2 (dos cantantes)</button></div>
+          <div class="ctl"><label>Salida (va a la consola)</label><div class="ctl-v"><select class="campo" id="afSalida"></select></div></div>
+          <p class="nota oculto" id="afSalidaNota">Este navegador no deja elegir la salida: la voz sale por el parlante elegido en Windows.</p>
+          <div class="ctl"><label>Volumen de salida</label><div class="ctl-v fila" style="margin:0"><input type="range" id="afVolumen" min="0" max="2" step="0.05" style="flex:1"><span id="afVolTxt" class="nota"></span></div></div>
+          <label class="interruptor"><input type="checkbox" id="afAuto"> Encenderlo solo cada vez que abro Lumbrera</label>
+        </div>
+        <div class="tarjeta">
+          <h3>Cómo conectarlo (consola Spirit LX7)</h3>
+          <p class="nota">Necesita una interfaz de audio USB de 2 entradas y 2 salidas (por ejemplo Behringer UMC202HD o Focusrite Scarlett 2i2) y 3 cables de plug 6,3 mm.</p>
+          <ol class="tr-pasos">
+            <li><b>Voz a la compu:</b> atrás de la consola, la salida <b>DIRECT</b> del canal del cantante (fila de abajo; solo los canales 1 a 16 la tienen) va a la <b>Entrada 1</b> de la interfaz. Un segundo cantante va a la <b>Entrada 2</b>.</li>
+            <li><b>Voz corregida a la consola:</b> las salidas 1 y 2 de la interfaz van a <b>STEREO-2</b> LEFT y RIGHT (atrás, arriba en el centro). Si STEREO-2 está ocupado, use <b>RET-1</b>.</li>
+            <li><b>En el canal del cantante:</b> deje <b>DIR.PRE</b> sin presionar (así el fader sigue manejando su volumen) y suelte el botón <b>MIX</b>: el público oye solo la voz corregida.</li>
+            <li><b>En STEREO 2:</b> presione el botón <b>MIX ▼</b> (abajo = va al MIX) y suba <b>LEVEL</b>.</li>
+            <li><b>En Lumbrera:</b> elija la interfaz en Entrada y en Salida, toque <b>Encender</b> y cante: la nota se pone verde cuando está afinada. La raya de nivel debe llegar más o menos a la mitad (si no, suba o baje la ganancia de la interfaz).</li>
+          </ol>
+          <p class="af-alerta">⚠ Si la compu se traba o se apaga, presione <b>MIX</b> en el canal del cantante y la voz vuelve al instante (sin Auto-tune).</p>
+          <p class="nota">Los monitores de los cantantes siguen recibiendo la voz normal por los AUX, sin atraso. La voz corregida llega a los parlantes con unos 30 a 50 ms de atraso: en el salón casi no se nota.</p>
+          <p class="nota">Sin interfaz: si la compu tiene entrada de línea (azul) y salida (verde), también sirve. No use el micrófono de la compu: se acopla (pita).</p>
+        </div>
+      </div>
+    </div>
+    <div class="tab" id="tab-fondos">
+      <div class="barra">
+        <button class="btn enviar" id="fonBuscar">🔎 Buscar fotos y videos en internet</button>
+        <label class="btn">+ Agregar imágenes o videos<input id="fonAgregar" type="file" accept="image/*,video/*" multiple hidden></label>
+        <div class="filtros" id="fonFiltros">
+          <button class="btn activo" data-f="">Todos</button><button class="btn" data-f="propio">⭐ Descargados y míos</button><button class="btn" data-f="Movimiento">▶ En movimiento</button><button class="btn" data-f="Biblias">Fotos de Biblias</button><button class="btn" data-f="Colores">Colores</button>
+        </div>
+      </div>
+      <div class="nota" style="margin-top:-4px">Toque un fondo para cambiarlo al instante (el texto se queda). Lo que agregue queda guardado en esta computadora.</div>
+      <div id="fonGaleria"></div>
+    </div>
+
+    <!-- AJUSTES -->
+    <div class="tab" id="tab-ajustes">
+      <div class="estilo-cuerpo">
+        <div class="estilo-ctrl">
+          <div class="seg" id="estTipo">
+            <button data-t="biblia" class="activo">📖 Biblia</button><button data-t="canto">♪ Cantos</button><button data-t="texto">✎ Textos</button><button data-t="cinta">▬ Cinta de anuncios</button><button data-t="idiomas">🌐 Idiomas</button>
+          </div>
+          <div id="estTemas" class="temas"></div>
+          <div id="estControles"></div>
+          <div class="fila" id="estAcciones"><button class="btn" id="estTodos">Usar este estilo en Biblia, Cantos y Textos</button><button class="btn peligro" id="estReset">Restablecer</button></div>
+        </div>
+        <div class="estilo-lado">
+          <div class="tarjeta">
+            <h3>Vista previa <span class="etiqueta" id="muestraRes"></span></h3>
+            <div class="muestra" id="muestra"></div>
+            <label class="interruptor"><input type="checkbox" id="muestraCinta" checked> Ver la cinta de anuncios en la vista previa</label>
+          </div>
+          <div class="tarjeta">
+            <h3>Pantalla y TV (ajustes automáticos)</h3>
+            <div id="pantControles"></div>
+          </div>
+          <div class="tarjeta" hidden>
+            <h3>YouTube</h3>
+            <p class="nota">Para buscar videos dentro de Lumbrera hace falta una clave gratuita de Google (se saca una sola vez). Sin clave igual puede pegar enlaces.</p>
+            <input id="ajYtKey" class="campo" placeholder="Pegue aquí su clave de YouTube (empieza con AIza…)" autocomplete="off" spellcheck="false">
+            <div class="fila"><button id="ajYtAyuda" class="btn">¿Cómo saco la clave?</button></div>
+          </div>
+          <div class="tarjeta">
+            <h3>Copia de seguridad</h3>
+            <p class="nota">Guarda sus cantos propios, anuncios y estilos en un archivo para pasarlos a otra computadora.</p>
+            <div class="fila"><button id="ajExportar" class="btn">Descargar copia</button><label class="btn">Restaurar copia<input id="ajImportar" type="file" accept=".json" hidden></label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel-vivo">
+    <div class="vivo-cab"><span class="punto"></span> En vivo <span class="etiqueta" id="vivoRes" title="Tamaño de la pantalla de proyección"></span><span id="vivoInfo" class="nota"></span></div>
+    <div class="monitor" id="monitor"></div>
+    <div class="controles">
+      <button id="cAnt" class="btn" title="Anterior (←)">◀ Anterior</button>
+      <button id="cSig" class="btn primario" title="Siguiente (→ o Espacio)">Siguiente ▶</button>
+    </div>
+    <div class="idiomas-fila"><span class="nota">🌐 Idiomas</span><div id="cIdiomasCaja"></div><button class="btn mini" id="cIdiomasApagar" title="Quitar todos los idiomas (I)">✕</button><button class="btn mini" id="cIdiomasCfg" title="Agregar o quitar idiomas">+</button></div>
+    <div class="controles tres">
+      <button id="cLimpiar" class="btn" title="Quita el texto y deja el fondo (C)">Quitar texto</button>
+      <button id="cNegro" class="btn" title="Pantalla negra (N)">Pantalla negra</button>
+      <button id="cSub" class="btn" title="Traducción en vivo: Lumbrera escucha el micrófono y pone en las pantallas lo que dice el pastor, traducido a los idiomas encendidos (EN, FR). No hay que escribir nada. Tecla S.">🎙 Traducción en vivo</button>
+    </div>
+    <div id="subEstado" class="sub-estado oculto"><div class="se-fila"><span id="seTxt"></span></div><div class="se-fila"><small id="seMic"></small><small id="seMotor"></small><span class="se-medidor" title="Nivel del sonido que llega"><i id="seNivel"></i></span></div><div id="seOido" class="se-oido"></div></div>
+    <div id="musica" class="musica oculto">
+      <div class="mu-cab"><span class="mu-ico">🎵</span><div class="mu-txt"><small>Música de fondo · solo suena, no se proyecta</small><b id="muTitulo"></b></div><button class="btn mini" id="muQuitar" title="Quitar la música">✕</button></div>
+      <div class="mu-ctl">
+        <button class="btn mini" id="muPlay" title="Pausa / seguir">Pausa</button>
+        <input type="range" id="muVol" min="0" max="100" step="1" class="rango" title="Volumen de la música">
+        <span class="nota" id="muVolTxt"></span>
+        <button class="btn mini" id="muSuave" title="Baja el volumen poco a poco y la pausa">Apagar suave</button>
+      </div>
+    </div>
+    <div id="muCaja" aria-hidden="true"></div>
+    <details class="mas-vivo" id="masVivo">
+      <summary>Más controles</summary>
+      <div class="controles dos">
+        <button id="cLogo" class="btn" title="Mostrar u ocultar el logo en la esquina (L)">Logo</button>
+        <button id="cBienvenida" class="btn" title="Pantalla de bienvenida (W)">Bienvenida</button>
+        <button id="cFranja" class="btn oculto" hidden></button>
+      </div>
+      <button id="cSubCfg" class="btn" style="width:100%;margin-top:8px" title="Tamaño, lugar e idioma de los subtítulos">⚙ Ajustes de traducción en vivo</button>
+      <div class="rapido"><input id="rapTexto" class="campo" placeholder="Escriba algo y envíelo a la pantalla…" autocomplete="off"><button id="rapEnviar" class="btn enviar" title="Enviar a la pantalla (Enter)">▶</button></div>
+    </details>
+    <div class="sig oculto" id="sigBox" hidden></div>
+    <div class="hist-cab solo-biblia">Versículos proyectados <button id="histBorrar" class="link">borrar</button></div>
+    <div class="historial solo-biblia" id="historial"></div>
+  </aside>
+</main>
+
+<div class="modal oculto" id="modal"><div class="modal-caja" id="modalCaja"></div></div>
+<div class="aviso oculto" id="aviso"></div>
+
+<script defer src="app/app.js"></script>
+</body>
+</html>

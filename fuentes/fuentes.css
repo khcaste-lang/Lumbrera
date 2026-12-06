@@ -1,0 +1,64 @@
+@font-face{font-family:'Quicksand';font-weight:300;src:url(Quicksand-Light.woff2) format('woff2')}
+@font-face{font-family:'Quicksand';font-weight:400;src:url(Quicksand-Regular.woff2) format('woff2')}
+@font-face{font-family:'Quicksand';font-weight:700;src:url(Quicksand-Bold.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:300;src:url(lato-light.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:400;src:url(Lato-Regular.woff2) format('woff2')}
+@font-face{font-family:'Lato';font-weight:700;src:url(lato-bold.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-weight:300;src:url(Roboto-Light.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-weight:400;src:url(Roboto-Regular.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-weight:500;src:url(Roboto-Medium.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-weight:700;src:url(Roboto-Bold.woff2) format('woff2')}
+@font-face{font-family:'Dosis';font-weight:300;src:url(Dosis-Light.woff2) format('woff2')}
+@font-face{font-family:'Dosis';font-weight:400;src:url(Dosis-Regular.woff2) format('woff2')}
+@font-face{font-family:'Dosis';font-weight:700;src:url(Dosis-Bold.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-weight:400;src:url(Raleway-Regular.ttf) format('truetype')}
+@font-face{font-family:'Raleway';font-weight:700;src:url(Raleway-Bold.ttf) format('truetype')}
+@font-face{font-family:'Atami';font-weight:400;src:url(Atami-Regular.otf) format('opentype')}
+@font-face{font-family:'Atami';font-weight:700;src:url(Atami-Bold.otf) format('opentype')}
+@font-face{font-family:'Tangerine';font-weight:400;src:url(Tangerine-Regular.woff2) format('woff2')}
+@font-face{font-family:'Tangerine';font-weight:700;src:url(Tangerine-Bold.woff2) format('woff2')}
+@font-face{font-family:'Oregano';font-weight:400;src:url(Oregano-Regular.woff2) format('woff2')}
+@font-face{font-family:'Kaushan Script';font-weight:400;src:url(KaushanScript-Regular.otf) format('opentype')}
+
+/* --- fuentes agregadas en la versión 5 (todas de uso libre) --- */
+@font-face{font-family:'Poppins';font-weight:300;font-style:normal;src:url(Poppins-Light.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:400;font-style:normal;src:url(Poppins-Regular.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;src:url(Poppins-Bold.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:400;font-style:italic;src:url(Poppins-Italic.ttf) format('truetype')}
+@font-face{font-family:'Poppins';font-weight:700;font-style:italic;src:url(Poppins-BoldItalic.ttf) format('truetype')}
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;src:url(Inter-Regular.otf) format('opentype')}
+@font-face{font-family:'Inter';font-weight:700;font-style:normal;src:url(Inter-Bold.otf) format('opentype')}
+@font-face{font-family:'Inter';font-weight:900;font-style:normal;src:url(Inter-Black.otf) format('opentype')}
+@font-face{font-family:'Inter';font-weight:400;font-style:italic;src:url(Inter-Italic.otf) format('opentype')}
+@font-face{font-family:'Inter';font-weight:700;font-style:italic;src:url(Inter-BoldItalic.otf) format('opentype')}
+@font-face{font-family:'Lora';font-weight:400 700;font-style:normal;src:url(Lora-Variable.ttf) format('truetype')}
+@font-face{font-family:'Lora';font-weight:400 700;font-style:italic;src:url(Lora-Italic-Variable.ttf) format('truetype')}
+@font-face{font-family:'Caladea';font-weight:400;font-style:normal;src:url(Caladea-Regular.ttf) format('truetype')}
+@font-face{font-family:'Caladea';font-weight:700;font-style:normal;src:url(Caladea-Bold.ttf) format('truetype')}
+@font-face{font-family:'Caladea';font-weight:400;font-style:italic;src:url(Caladea-Italic.ttf) format('truetype')}
+@font-face{font-family:'Caladea';font-weight:700;font-style:italic;src:url(Caladea-BoldItalic.ttf) format('truetype')}
+@font-face{font-family:'Carlito';font-weight:400;font-style:normal;src:url(Carlito-Regular.ttf) format('truetype')}
+@font-face{font-family:'Carlito';font-weight:700;font-style:normal;src:url(Carlito-Bold.ttf) format('truetype')}
+@font-face{font-family:'Carlito';font-weight:400;font-style:italic;src:url(Carlito-Italic.ttf) format('truetype')}
+@font-face{font-family:'Carlito';font-weight:700;font-style:italic;src:url(Carlito-BoldItalic.ttf) format('truetype')}
+@font-face{font-family:'Chorus';font-weight:400;font-style:normal;src:url(texgyrechorus-mediumitalic.otf) format('opentype')}
+@font-face{font-family:'Adventor';font-weight:400;font-style:normal;src:url(texgyreadventor-regular.otf) format('opentype')}
+@font-face{font-family:'Adventor';font-weight:700;font-style:normal;src:url(texgyreadventor-bold.otf) format('opentype')}
+@font-face{font-family:'Adventor';font-weight:400;font-style:italic;src:url(texgyreadventor-italic.otf) format('opentype')}
+@font-face{font-family:'Adventor';font-weight:700;font-style:italic;src:url(texgyreadventor-bolditalic.otf) format('opentype')}
+@font-face{font-family:'Bonum';font-weight:400;font-style:normal;src:url(texgyrebonum-regular.otf) format('opentype')}
+@font-face{font-family:'Bonum';font-weight:700;font-style:normal;src:url(texgyrebonum-bold.otf) format('opentype')}
+@font-face{font-family:'Bonum';font-weight:400;font-style:italic;src:url(texgyrebonum-italic.otf) format('opentype')}
+@font-face{font-family:'Bonum';font-weight:700;font-style:italic;src:url(texgyrebonum-bolditalic.otf) format('opentype')}
+@font-face{font-family:'Heros';font-weight:400;font-style:normal;src:url(texgyreheros-regular.otf) format('opentype')}
+@font-face{font-family:'Heros';font-weight:700;font-style:normal;src:url(texgyreheros-bold.otf) format('opentype')}
+@font-face{font-family:'Heros';font-weight:400;font-style:italic;src:url(texgyreheros-italic.otf) format('opentype')}
+@font-face{font-family:'Heros';font-weight:700;font-style:italic;src:url(texgyreheros-bolditalic.otf) format('opentype')}
+@font-face{font-family:'Pagella';font-weight:400;font-style:normal;src:url(texgyrepagella-regular.otf) format('opentype')}
+@font-face{font-family:'Pagella';font-weight:700;font-style:normal;src:url(texgyrepagella-bold.otf) format('opentype')}
+@font-face{font-family:'Pagella';font-weight:400;font-style:italic;src:url(texgyrepagella-italic.otf) format('opentype')}
+@font-face{font-family:'Pagella';font-weight:700;font-style:italic;src:url(texgyrepagella-bolditalic.otf) format('opentype')}
+@font-face{font-family:'Termes';font-weight:400;font-style:normal;src:url(texgyretermes-regular.otf) format('opentype')}
+@font-face{font-family:'Termes';font-weight:700;font-style:normal;src:url(texgyretermes-bold.otf) format('opentype')}
+@font-face{font-family:'Termes';font-weight:400;font-style:italic;src:url(texgyretermes-italic.otf) format('opentype')}
+@font-face{font-family:'Termes';font-weight:700;font-style:italic;src:url(texgyretermes-bolditalic.otf) format('opentype')}

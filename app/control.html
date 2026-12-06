@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#111215">
+<title>Lumbrera · Control</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--fondo:#111215;--panel:#1c1d22;--borde:#2f323a;--texto:#ecebe7;--suave:#9c9a94;--acento:#f2b84b;--rojo:#e5484d;--verde:#5fd27a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font:16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:10px 12px calc(84px + env(safe-area-inset-bottom));max-width:680px;margin:auto}
+h1{font-size:17px;margin:2px 0 6px;display:flex;align-items:center;gap:8px}
+h1 span{color:var(--acento)}
+h2{font-size:15px;margin:16px 0 8px;color:var(--suave);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.estado{font-size:13px;color:var(--suave);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.estado b{color:var(--verde)}
+.vivo{background:#000;border:1px solid var(--borde);border-radius:12px;padding:12px;min-height:96px;white-space:pre-line;font-size:16px;line-height:1.35;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.vivo small{display:block;color:var(--acento);font-size:12px;margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase}
+.sig{font-size:13px;color:var(--suave);margin:6px 2px 10px;white-space:pre-line;max-height:54px;overflow:hidden}
+.botones{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+button{font:inherit;color:inherit;border:1px solid var(--borde);background:var(--panel);border-radius:12px;padding:14px 10px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6}
+.grande{font-size:20px;padding:24px 10px}
+.prim{background:var(--acento);border-color:var(--acento);color:#1b1407}
+.on{background:#3a2c10;border-color:var(--acento);color:var(--acento)}
+.fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.fila.dos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fila.uno{grid-template-columns:1fr}
+.lista{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.lista button{text-align:left;font-weight:400;padding:12px;font-size:15px;white-space:pre-line;max-height:92px;overflow:hidden}
+.lista button.act{border-color:var(--rojo);box-shadow:0 0 0 1px var(--rojo)}
+.lista button small{display:block;color:var(--suave);font-size:12px;margin-top:3px}
+.pin{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+input,textarea{font:inherit;color:var(--texto);background:#0b0c0e;border:1px solid var(--borde);border-radius:12px;padding:12px;width:100%;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--acento)}
+#pin{font-size:40px;font-weight:700;letter-spacing:.4em;text-indent:.4em;text-align:center;padding:16px 8px;border-width:2px}
+.buscar{display:flex;gap:8px}
+.buscar input{flex:1;min-width:0}
+.buscar button{flex:none;padding:12px 16px}
+.nota{color:var(--suave);font-size:13px}
+#msgPin{font-size:15px;min-height:1.4em;text-align:center}
+#msgPin.mal{color:var(--rojo);font-weight:600}
+.oculto{display:none!important}
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rejilla button,.fila button{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rejilla button{padding:12px 4px;font-size:14px;font-weight:500}
+.rejilla.caps{grid-template-columns:repeat(6,minmax(0,1fr))}
+.rejilla.caps button{padding:12px 0}
+.videos{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.video{display:grid;grid-template-columns:120px 1fr;gap:10px;background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:8px;align-items:center}
+.video img{width:120px;height:68px;object-fit:cover;border-radius:8px;background:#000;display:block}
+.video .t{font-size:14px;font-weight:600;line-height:1.25;max-height:2.5em;overflow:hidden}
+.video .c{font-size:12px;color:var(--suave);margin-top:2px}
+.video .acc{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.video .acc button{padding:10px 6px;font-size:14px}
+.fondos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fondos button{padding:0;height:78px;background-size:cover;background-position:center;position:relative;overflow:hidden;border-width:2px}
+.fondos button span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);font-size:11px;font-weight:500;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fondos button.act{border-color:var(--acento)}
+.caja{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:10px;margin-top:10px}
+.caja .t{font-weight:600;font-size:14px;margin-bottom:8px}
+.cargando{color:var(--suave);font-size:14px;padding:12px 2px}
+.vol{display:flex;align-items:center;gap:8px;margin-top:8px}
+.vol span{flex:1;text-align:center;font-size:14px;color:var(--suave)}
+.vol button{padding:10px 18px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);background:#16171b;border-top:1px solid var(--borde);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs button{border:0;background:none;border-radius:10px;padding:6px 0;font-size:11px;font-weight:600;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button i{font-style:normal;font-size:20px;line-height:1}
+nav.tabs button.act{color:var(--acento);background:#23201a}
+/* ---- Tablet (vertical) ---- */
+@media (min-width:600px){
+  body{max-width:880px;font-size:17px;padding-left:20px;padding-right:20px}
+  .rejilla{grid-template-columns:repeat(4,1fr)}
+  .rejilla.caps{grid-template-columns:repeat(8,1fr)}
+  .fondos{grid-template-columns:repeat(4,1fr)}
+  .fondos button{height:100px}
+  .videos{display:grid;grid-template-columns:1fr 1fr}
+  .vivo{min-height:130px;font-size:18px}
+  nav.tabs{left:50%;transform:translateX(-50%);max-width:880px;border-radius:14px 14px 0 0}
+  nav.tabs button{font-size:13px;padding:8px 0}
+}
+/* ---- Tablet horizontal y computadora: En vivo siempre a la izquierda, lo demás a la derecha ---- */
+@media (min-width:900px) and (min-height:500px){
+  body{max-width:1500px;padding:12px 20px 12px}
+  #vCtrl{display:grid;grid-template-columns:minmax(360px,42%) 1fr;grid-template-rows:auto auto 1fr;gap:10px 22px;
+    grid-template-areas:"estado estado" "vivo tabs" "vivo der";height:calc(100vh - 64px)}
+  #vCtrl > .estado{grid-area:estado;margin:0}
+  #vCtrl > section{grid-area:der;overflow-y:auto;min-height:0;padding-right:4px}
+  #vCtrl > section[data-p="vivo"]{grid-area:vivo;display:block!important}
+  #vCtrl > section[data-p="vivo"].oculto{display:block!important}
+  nav.tabs{grid-area:tabs;position:static;transform:none;max-width:none;border:1px solid var(--borde);border-radius:14px;grid-template-columns:repeat(5,1fr);padding:4px}
+  nav.tabs button[data-tab="vivo"]{display:none}
+  nav.tabs button{font-size:14px;flex-direction:row;justify-content:center;gap:6px;padding:10px 0}
+  nav.tabs button i{font-size:18px}
+  .rejilla{grid-template-columns:repeat(4,1fr)}
+  .rejilla.caps{grid-template-columns:repeat(10,1fr)}
+}
+@media (min-width:1300px) and (min-height:500px){
+  .rejilla{grid-template-columns:repeat(5,1fr)}
+  .fondos{grid-template-columns:repeat(5,1fr)}
+  .videos{grid-template-columns:1fr 1fr 1fr}
+}
+.teclas{display:none}
+@media (hover:hover) and (pointer:fine){ .teclas{display:block} }
+</style>
+</head>
+<body>
+<h1><span>●</span> Lumbrera · Control</h1>
+<div id="vPin" class="pin oculto">
+  <div>Escriba los 4 números del PIN que aparece en la compu (botón <b>📱 Celular</b>).</div>
+  <input id="pin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button class="prim grande" id="entrar">Entrar</button>
+  <div class="nota" id="msgPin"></div>
+</div>
+<div id="vCtrl" class="oculto">
+  <div class="estado" id="estado">Conectando…</div>
+<nav class="tabs oculto" id="tabs">
+  <button data-tab="vivo" class="act"><i>▶</i>En vivo</button>
+  <button data-tab="biblia"><i>📖</i>Biblia</button>
+  <button data-tab="cantos"><i>🎵</i>Cantos</button>
+  <button data-tab="videos"><i>📺</i>Videos</button>
+  <button data-tab="textos"><i>📝</i>Textos</button>
+  <button data-tab="fondos"><i>🖼</i>Fondos</button>
+</nav>
+
+  <!-- EN VIVO -->
+  <section data-p="vivo">
+    <div class="vivo" id="vivo"></div>
+    <div class="sig" id="sig"></div>
+    <div class="botones">
+      <button class="grande" data-c="ant">◀ Anterior</button>
+      <button class="grande prim" data-c="sig">Siguiente ▶</button>
+    </div>
+    <div class="fila">
+      <button data-c="negro" id="bNegro">Pantalla negra</button>
+      <button data-c="limpiar">Quitar texto</button>
+      <button data-c="bienvenida">Bienvenida</button>
+    </div>
+    <div class="fila">
+      <button data-c="logo" id="bLogo">Logo</button>
+      <button data-c="cinta" id="bCinta">Cinta</button>
+      <button data-c="idiomas" id="bIdiomas">🌐 Quitar idiomas</button>
+    </div>
+    <div class="fila uno"><button data-c="subtitulos" id="bSub">🎙 Traducción en vivo</button></div>
+    <div class="fila" id="langs"></div>
+    <div class="caja oculto" id="cajaYt"><div class="t" id="ytT"></div><div class="fila dos"><button data-c="ytPausa" id="ytPlay">⏯ Pausa / seguir</button><button data-c="limpiar">⏹ Quitar video</button></div></div>
+    <div class="caja oculto" id="cajaMu"><div class="t" id="muT"></div>
+      <div class="fila"><button data-c="muPausa" id="muPlay">⏯</button><button data-c="muSuave">Apagar suave</button><button data-c="muQuitar">Quitar</button></div>
+      <div class="vol"><button id="volMenos">−</button><span id="volTxt"></span><button id="volMas">+</button></div></div>
+    <h2 id="listaTit" class="oculto">Lista</h2>
+    <div class="lista" id="lista"></div>
+    <p class="nota teclas" style="margin-top:14px">Con teclado: → o espacio = Siguiente · ← = Anterior · N = pantalla negra · Esc = quitar texto</p>
+    <p class="nota" style="margin-top:18px"><a href="#" id="salir" style="color:var(--suave)">Cambiar PIN</a></p>
+  </section>
+
+  <!-- BIBLIA -->
+  <section data-p="biblia" class="oculto">
+    <div class="buscar"><input id="bRef" placeholder="Juan 3:16 · Salmo 23 · o una frase" enterkeyhint="search" autocomplete="off"><button class="prim" id="bIr">Ir</button></div>
+    <p class="nota">Escriba la cita o unas palabras del versículo. Después toque el versículo en <b>En vivo</b>.</p>
+    <div id="bLibros"><div class="cargando">Cargando libros…</div></div>
+  </section>
+
+  <!-- CANTOS -->
+  <section data-p="cantos" class="oculto">
+    <div class="buscar"><input id="cBuscar" placeholder="Nombre o una línea del canto" enterkeyhint="search" autocomplete="off"><button class="prim" id="cBtn">Buscar</button></div>
+    <h2 id="cTit">Cantados hace poco</h2>
+    <div class="lista" id="cLista"></div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section data-p="videos" class="oculto">
+    <div class="buscar"><input id="vBuscar" placeholder="Buscar en YouTube o pegar enlace" enterkeyhint="search" autocomplete="off"><button class="prim" id="vBtn">Buscar</button></div>
+    <h2 id="vTit">Usados hace poco</h2>
+    <div class="videos" id="vLista"></div>
+  </section>
+
+  <!-- TEXTOS -->
+  <section data-p="textos" class="oculto">
+    <h2>Textos rápidos</h2>
+    <div class="fila" id="tRapidos"></div>
+    <h2>Escribir y proyectar</h2>
+    <input id="tTitulo" placeholder="Título (opcional)" style="margin-bottom:8px">
+    <textarea id="tTexto" placeholder="Texto para la pantalla"></textarea>
+    <div class="fila uno"><button class="prim" id="tProyectar">Proyectar texto</button></div>
+    <h2>Cinta de anuncios</h2>
+    <div class="buscar"><input id="tCinta" placeholder="Anuncio para la cinta"><button class="prim" id="tCintaBtn">Poner</button></div>
+    <div class="fila uno"><button data-c="quitarCinta">Quitar la cinta</button></div>
+    <div class="lista" id="tAnuncios"></div>
+  </section>
+
+  <!-- FONDOS -->
+  <section data-p="fondos" class="oculto">
+    <p class="nota" id="fAct"></p>
+    <div class="fondos" id="fLista"><div class="cargando">Cargando fondos…</div></div>
+  </section>
+</div>
+<script>
+(function(){
+  // Respaldos para navegadores viejos (tablets baratas con Android 4.4, etc.)
+  try { if (!Element.prototype.matches) Element.prototype.matches = Element.prototype.webkitMatchesSelector || Element.prototype.msMatchesSelector || function(){ return false; }; } catch(e) {}
+  try { if (!Element.prototype.closest) Element.prototype.closest = function(sel){ var el = this; while (el && el.nodeType === 1) { if (el.matches(sel)) return el; el = el.parentNode; } return null; }; } catch(e) {}
+  if (!document.documentElement.classList) {
+    try { Object.defineProperty(Element.prototype, 'classList', { get: function(){ var el = this;
+      var lista = function(){ return (el.className || '').split(/\s+/).filter(Boolean); };
+      var guardar = function(l){ el.className = l.join(' '); };
+      return { contains: function(c){ return lista().indexOf(c) >= 0; },
+        add: function(){ var l = lista(); for (var i = 0; i < arguments.length; i++) if (l.indexOf(arguments[i]) < 0) l.push(arguments[i]); guardar(l); },
+        remove: function(){ var l = lista(); for (var i = 0; i < arguments.length; i++) { var k = l.indexOf(arguments[i]); if (k >= 0) l.splice(k, 1); } guardar(l); },
+        toggle: function(c, force){ var tiene = lista().indexOf(c) >= 0; var poner = force === undefined ? !tiene : !!force; if (poner) this.add(c); else this.remove(c); return poner; } }; } }); } catch(e) {}
+  }
+  // Pide algo a la compu. Usa XMLHttpRequest (funciona en todos los navegadores, también los viejos).
+  function pedir(url, metodo, cuerpo, ok, fallo){
+    var x = new XMLHttpRequest();
+    x.open(metodo, url, true);
+    if (cuerpo) x.setRequestHeader('Content-Type', 'application/json');
+    x.onreadystatechange = function(){
+      if (x.readyState !== 4) return;
+      if (x.status >= 200 && x.status < 300) {
+        var d = null;
+        try { d = x.responseText ? JSON.parse(x.responseText) : {}; } catch(e) { if (fallo) fallo(e); return; }
+        if (ok) ok(d);
+      } else if (fallo) fallo(new Error('HTTP ' + x.status));
+    };
+    x.onerror = function(){ if (fallo) fallo(new Error('red')); };
+    x.send(cuerpo || null);
+  }
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var pin = ''; try { pin = localStorage.getItem('lumPin') || ''; } catch(e) {}
+  var ultimo = null, fallos = 0, ultLangs = '', mios = {}, prueba = null;
+  function vista(){ $('#vPin').classList.toggle('oculto', !!pin); $('#vCtrl').classList.toggle('oculto', !pin); $('#tabs').classList.toggle('oculto', !pin); if (pin && ancho.matches && tabAct === 'vivo') tab(derecha); }
+  function nonce(){ return Date.now() * 1000 + Math.floor(Math.random() * 1000); }
+  function aviso(t, mal){ $('#msgPin').textContent = t; $('#msgPin').className = 'nota' + (mal ? ' mal' : ''); }
+  function soloNumeros(v){ return String(v || '').replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/\D/g, '').slice(0, 4); }
+  function salirConAviso(t){ ultV = 0; pin = ''; try { localStorage.removeItem('lumPin'); } catch(x) {} prueba = null; vista(); aviso(t, true); $('#pin').value = ''; try { $('#pin').focus(); } catch(x) {} }
+  // Prueba el PIN con la compu y espera su respuesta (normalmente menos de 1 segundo)
+  function probar(p, guardado){
+    var t = nonce(); prueba = { p: p, t: t, ini: Date.now(), guardado: guardado };
+    if (!guardado) { $('#entrar').disabled = true; aviso('Comprobando…'); }
+    pedir('/api/cmd', 'POST', JSON.stringify({ pin: p, cmd: 'hola', t: t }), null, function(){ if (prueba && prueba.t === t) { prueba = null; $('#entrar').disabled = false; if (!guardado) aviso('No llega a la compu. Revise que el celular esté en el mismo WiFi.', true); } });
+    revisarPrueba();
+  }
+  function revisarPrueba(){
+    var pr = prueba; if (!pr) return;
+    pedir('/api/estado?_=' + Date.now(), 'GET', null, function(e){
+      if (prueba !== pr) return;
+      var r = (e.resp || []).filter(function(x){ return x.t === pr.t; })[0];
+      if (r) {
+        prueba = null; $('#entrar').disabled = false;
+        if (r.ok) { pin = pr.p; try { localStorage.setItem('lumPin', pin); } catch(x) {} aviso(''); vista(); pintar(e); }
+        else salirConAviso(pr.guardado ? 'El PIN cambió en la compu. Escriba el nuevo.' : 'PIN incorrecto. Revise los números en la compu.');
+        return;
+      }
+      if (!e.activo && Date.now() - pr.ini > 1500) {
+        prueba = null; $('#entrar').disabled = false;
+        if (pr.guardado) { vista(); pintar(e); } else aviso('El control está apagado en la compu: toque el botón 📱 Celular en Lumbrera.', true);
+        return;
+      }
+      if (Date.now() - pr.ini > 7000) {
+        prueba = null; $('#entrar').disabled = false;
+        if (pr.guardado) { vista(); pintar(e); } else aviso('La compu no contestó. Revise que Lumbrera esté abierta y vuelva a tocar Entrar.', true);
+        return;
+      }
+      setTimeout(revisarPrueba, 250);
+    }, function(){ if (prueba !== pr) return; if (Date.now() - pr.ini > 7000) { prueba = null; $('#entrar').disabled = false; aviso('No llega a la compu. Revise que el celular esté en el mismo WiFi.', true); } else setTimeout(revisarPrueba, 500); });
+  }
+  function entrar(){
+    var p = soloNumeros($('#pin').value); $('#pin').value = p;
+    if (p.length < 4) { aviso('El PIN tiene 4 números.', true); return; }
+    probar(p, false);
+  }
+  var pend = {}, ultEstado = null, tabAct = 'vivo', cache = {}, ultV = 0;
+  function enviar(cmd, arg, cb){
+    if (navigator.vibrate) navigator.vibrate(20);
+    var t = nonce(); mios[t] = 1; if (cb) pend[t] = { cb: cb, ini: Date.now() };
+    pedir('/api/cmd', 'POST', JSON.stringify({ pin: pin, cmd: cmd, arg: arg, t: t }), null, function(){});
+    setTimeout(leer, 300); setTimeout(leer, 800); if (cb) { setTimeout(leer, 1400); setTimeout(leer, 2200); }
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+  var ancho = window.matchMedia ? window.matchMedia('(min-width:900px) and (min-height:500px)') : { matches: false };
+  var derecha = 'biblia';   // en pantalla ancha "En vivo" siempre se ve; a la derecha queda la última pestaña
+  function tab(n){
+    if (ancho.matches && n === 'vivo') { if (tabAct !== 'vivo') return; n = derecha; }
+    if (n !== 'vivo') derecha = n;
+    tabAct = n;
+    $$('section[data-p]').forEach(function(s){ s.classList.toggle('oculto', s.getAttribute('data-p') !== n); });
+    $$('nav.tabs button').forEach(function(b){ b.classList.toggle('act', b.getAttribute('data-tab') === n); });
+    if (!ancho.matches) window.scrollTo(0, 0);
+    if (n === 'biblia' && !cache.libros) enviar('libros', null, pintarLibros);
+    if (n === 'cantos' && !$('#cBuscar').value.trim()) enviar('canBuscar', '', pintarCantos);
+    if (n === 'videos' && !$('#vBuscar').value.trim()) enviar('ytHist', null, function(d){ pintarVideos(d, true); });
+    if (n === 'textos') enviar('anuncios', null, pintarTextos);
+    if (n === 'fondos') enviar('fondos', null, pintarFondos);
+  }
+  function pintar(e){
+    ultEstado = e;
+    if (!e.activo) { $('#estado').innerHTML = 'El control desde el celular está <b style="color:#e5484d">apagado</b> en la compu. Actívelo con el botón 📱 Celular.'; return; }
+    if ((e.resp || []).some(function(x){ return mios[x.t] && !x.ok; })) { mios = {}; salirConAviso('El PIN cambió en la compu. Escriba el nuevo.'); return; }
+    if (e.datos && pend[e.datos.t]) { var p = pend[e.datos.t]; delete pend[e.datos.t]; try { p.cb(e.datos.d || {}); } catch (x) {} }
+    $('#estado').innerHTML = '<b>● Conectado</b> · ' + esc(e.etq || 'Sin texto');
+    $('#vivo').innerHTML = (e.titulo ? '<small>' + esc(e.titulo) + '</small>' : '') + esc(e.texto || (e.negro ? '— pantalla negra —' : '— solo fondo —'));
+    $('#sig').textContent = e.sig ? 'Siguiente: ' + e.sig : '';
+    $('#bNegro').classList.toggle('on', !!e.negro);
+    $('#bLogo').classList.toggle('on', !!e.logo);
+    $('#bCinta').classList.toggle('on', !!e.cinta);
+    $('#bSub').classList.toggle('on', !!e.sub); $('#bSub').textContent = e.sub ? '🎙 Traducción en vivo: ENCENDIDA' : '🎙 Traducción en vivo';
+    $('#bIdiomas').style.display = e.idiomas ? '' : 'none';
+    var lf = JSON.stringify(e.langs || []);
+    if (lf !== ultLangs) { ultLangs = lf; $('#langs').innerHTML = (e.langs || []).map(function(l){ return '<button data-l="' + esc(l.c) + '" class="' + (l.on ? 'on' : '') + '">' + esc(l.n) + '</button>'; }).join(''); }
+    $('#cajaYt').classList.toggle('oculto', !e.yt);
+    if (e.yt) { $('#ytT').textContent = '📺 ' + e.yt.t; $('#ytPlay').textContent = e.yt.st === 1 ? '⏸ Pausa' : '▶ Reproducir'; }
+    $('#cajaMu').classList.toggle('oculto', !e.mu);
+    if (e.mu) { $('#muT').textContent = '🎵 Música de fondo: ' + e.mu.t; $('#muPlay').textContent = e.mu.st === 1 ? '⏸ Pausa' : '▶ Seguir'; $('#volTxt').textContent = 'Volumen ' + e.mu.vol + '%'; }
+    $('#fAct').textContent = e.fondo ? 'Fondo actual: ' + e.fondo : '';
+    var firma = JSON.stringify(e.items || []) + '|' + e.i;
+    if (firma !== ultimo) {
+      ultimo = firma;
+      var tit = { biblia: 'Versículos', busqueda: 'Versículos encontrados', canto: 'Estrofas del canto' }[e.origen] || 'Lista';
+      $('#listaTit').textContent = tit; $('#listaTit').classList.toggle('oculto', !(e.items || []).length);
+      $('#lista').innerHTML = (e.items || []).map(function(t, i){ return '<button data-i="' + i + '" class="' + (i === e.i ? 'act' : '') + '">' + (i + 1) + '. ' + esc(t) + '</button>'; }).join('');
+      var a = document.querySelector('#lista .act'); if (a && a.scrollIntoView && tabAct === 'vivo') a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  // ---- Biblia ----
+  var libroSel = -1;
+  function pintarLibros(d){
+    if (d) cache.libros = d; d = cache.libros; if (!d || !d.libros) return;
+    var btn = function(n, i){ return '<button data-b="' + i + '">' + esc(n) + '</button>'; };
+    if (libroSel < 0) {
+      $('#bLibros').innerHTML = '<h2>Antiguo Testamento</h2><div class="rejilla">' + d.libros.slice(0, 39).map(btn).join('') + '</div><h2>Nuevo Testamento</h2><div class="rejilla">' + d.libros.slice(39).map(function(n, i){ return btn(n, i + 39); }).join('') + '</div>';
+    } else {
+      var caps = ''; for (var c = 0; c < d.caps[libroSel]; c++) caps += '<button data-cap="' + c + '">' + (c + 1) + '</button>';
+      $('#bLibros').innerHTML = '<h2>' + esc(d.libros[libroSel]) + ' · elija el capítulo</h2><div class="rejilla caps">' + caps + '</div><div class="fila uno"><button id="bVolver">← Todos los libros</button></div>';
+    }
+  }
+  function irCita(){ var q = $('#bRef').value.trim(); if (!q) return; $('#bIr').disabled = true; enviar('cita', q, function(){ $('#bIr').disabled = false; $('#bRef').blur(); tab('vivo'); }); setTimeout(function(){ $('#bIr').disabled = false; }, 5000); }
+  // ---- Cantos ----
+  function pintarCantos(d){
+    var l = d.l || [];
+    $('#cTit').textContent = $('#cBuscar').value.trim() ? (l.length ? 'Resultados' : 'No se encontró ningún canto') : (l.length ? 'Cantados hace poco' : 'Escriba el nombre del canto');
+    $('#cLista').innerHTML = l.map(function(s){ return '<button data-k="' + esc(s.k) + '">' + esc(s.t) + '<small>' + esc(s.l) + (s.f ? ' · …' + esc(s.f) + '…' : '') + '</small></button>'; }).join('');
+  }
+  var tmC; function buscarCantos(){ clearTimeout(tmC); var q = $('#cBuscar').value.trim(); $('#cTit').textContent = 'Buscando…'; enviar('canBuscar', q, pintarCantos); }
+  // ---- Videos ----
+  var vids = [];
+  function pintarVideos(d, recientes){
+    vids = d.l || [];
+    $('#vTit').textContent = recientes ? (vids.length ? 'Usados hace poco' : 'Busque un video') : (vids.length ? 'Resultados' : (d.error || 'No se encontraron videos'));
+    $('#vLista').innerHTML = vids.map(function(v, i){ return '<div class="video"><img loading="lazy" src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg" alt=""><div><div class="t">' + (v.fav ? '★ ' : '') + esc(v.t) + '</div><div class="c">' + esc(v.c) + '</div></div><div class="acc"><button class="prim" data-ver="' + i + '">▶ Proyectar</button><button data-fon="' + i + '">🎵 De fondo</button></div></div>'; }).join('');
+  }
+  function buscarVideos(){ var q = $('#vBuscar').value.trim(); if (!q) { enviar('ytHist', null, function(d){ pintarVideos(d, true); }); return; } $('#vTit').textContent = 'Buscando en YouTube…'; $('#vLista').innerHTML = ''; $('#vBuscar').blur(); enviar('ytBuscar', q, function(d){ pintarVideos(d, false); }); }
+  // ---- Textos ----
+  function pintarTextos(d){
+    $('#tRapidos').innerHTML = (d.rapidos || []).map(function(r, i){ return '<button data-rap="' + i + '">' + esc(r) + '</button>'; }).join('');
+    $('#tAnuncios').innerHTML = (d.l || []).length ? '<h2>Anuncios guardados (toque para ponerlo en la cinta)</h2>' + d.l.map(function(t, i){ return '<button data-anu="' + i + '">' + esc(t) + '</button>'; }).join('') : '';
+  }
+  // ---- Fondos ----
+  function pintarFondos(d){
+    $('#fLista').innerHTML = (d.l || []).map(function(f, i){
+      var st = f.css ? 'background:' + f.css : (f.img ? 'background-image:url(\'/' + encodeURI(f.img) + '\')' : 'background:#2a2c33');
+      return '<button data-fondo="' + i + '" style="' + esc(st) + '"><span>' + (f.v ? '▶ ' : '') + esc(f.n) + '</span></button>';
+    }).join('');
+  }
+  function leer(){
+    if (!pin) return;
+    pedir('/api/estado?v=' + ultV + '&_=' + Date.now(), 'GET', null, function(e){ fallos = 0; if (e.igual) return; ultV = e.v || 0; pintar(e); }, function(){ fallos++; if (fallos > 2) $('#estado').innerHTML = '<b style="color:#e5484d">Sin conexión</b> con la compu. Revise que estén en el mismo WiFi.'; });
+  }
+  document.addEventListener('click', function(ev){
+    var t = ev.target, b;
+    if ((b = t.closest('[data-tab]'))) { tab(b.getAttribute('data-tab')); return; }
+    if ((b = t.closest('[data-c]'))) { enviar(b.getAttribute('data-c')); return; }
+    if ((b = t.closest('#lista [data-i]'))) { enviar('ir', +b.getAttribute('data-i')); return; }
+    if ((b = t.closest('[data-l]'))) { enviar('idioma', b.getAttribute('data-l')); return; }
+    if ((b = t.closest('[data-b]'))) { libroSel = +b.getAttribute('data-b'); pintarLibros(); window.scrollTo(0, 0); return; }
+    if ((b = t.closest('[data-cap]'))) { enviar('cap', { b: libroSel, c: +b.getAttribute('data-cap'), v: -1 }, function(){}); tab('vivo'); return; }
+    if (t.closest('#bVolver')) { libroSel = -1; pintarLibros(); return; }
+    if ((b = t.closest('[data-k]'))) { enviar('canAbrir', b.getAttribute('data-k'), function(){}); tab('vivo'); return; }
+    if ((b = t.closest('[data-ver]'))) { var v = vids[+b.getAttribute('data-ver')]; if (v) { enviar('ytVer', { id: v.id, t: v.t }); tab('vivo'); } return; }
+    if ((b = t.closest('[data-fon]'))) { var w = vids[+b.getAttribute('data-fon')]; if (w) { enviar('ytFondo', { id: w.id, t: w.t }); tab('vivo'); } return; }
+    if ((b = t.closest('[data-rap]'))) { enviar('rapido', +b.getAttribute('data-rap')); tab('vivo'); return; }
+    if ((b = t.closest('[data-anu]'))) { enviar('anuncio', +b.getAttribute('data-anu')); b.classList.add('on'); setTimeout(function(){ b.classList.remove('on'); }, 600); return; }
+    if ((b = t.closest('[data-fondo]'))) { enviar('fondo', +b.getAttribute('data-fondo')); $$('[data-fondo]').forEach(function(x){ x.classList.toggle('act', x === b); }); return; }
+  });
+  document.addEventListener('keydown', function(ev){
+    if (!pin || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var el = document.activeElement; if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+    var k = ev.key, c = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') c = 'sig';
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') c = 'ant';
+    else if (k === 'n' || k === 'N' || k === 'b' || k === 'B') c = 'negro';
+    else if (k === 'Escape') c = 'limpiar';
+    if (c) { ev.preventDefault(); enviar(c); }
+  });
+  var alCambiar = function(){ if (ancho.matches && tabAct === 'vivo') tab(derecha); else if (!ancho.matches) tab(tabAct); };
+  if (ancho.addEventListener) ancho.addEventListener('change', alCambiar); else if (ancho.addListener) ancho.addListener(alCambiar);
+  $('#bIr').addEventListener('click', irCita);
+  $('#bRef').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); irCita(); } });
+  // sugerencias de libros mientras escribe (igual que en la compu)
+  var tmB;
+  $('#bRef').addEventListener('input', function(){ clearTimeout(tmB); tmB = setTimeout(sugerirLibros, 250); });
+  function sugerirLibros(){
+    var q = $('#bRef').value.trim();
+    if (!q) { pintarLibros(); return; }
+    if (!/^\s*(?:[123]\s*)?[^\d:]+$/.test(q)) return;   // es una cita o una frase: no hay sugerencias de libros
+    enviar('libSug', q, function(d){ if ($('#bRef').value.trim() !== q) return; pintarSug(d.sug || []); });
+  }
+  function pintarSug(l){
+    $('#bLibros').innerHTML = l.length ? '<h2>Libros que coinciden</h2><div class="rejilla">' + l.map(function(x){ return '<button data-b="' + x.b + '">' + esc(x.n) + '</button>'; }).join('') + '</div>' : '<p class="nota">No hay un libro con ese nombre. Toque <b>Ir</b> para buscar la palabra en la Biblia.</p>';
+  }
+  $('#cBtn').addEventListener('click', buscarCantos);
+  $('#cBuscar').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); $('#cBuscar').blur(); buscarCantos(); } });
+  $('#cBuscar').addEventListener('input', function(){ clearTimeout(tmC); tmC = setTimeout(buscarCantos, 600); });
+  $('#vBtn').addEventListener('click', buscarVideos);
+  $('#vBuscar').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); buscarVideos(); } });
+  $('#tProyectar').addEventListener('click', function(){ var t = $('#tTexto').value.trim(), ti = $('#tTitulo').value.trim(); if (!t && !ti) return; enviar('texto', { t: t, ti: ti }); tab('vivo'); });
+  $('#tCintaBtn').addEventListener('click', function(){ var t = $('#tCinta').value.trim(); if (t) { enviar('cintaTexto', t); $('#tCinta').blur(); } });
+  var volar = function(d){ var v = ultEstado && ultEstado.mu ? ultEstado.mu.vol : 35; enviar('muVol', Math.max(0, Math.min(100, v + d))); };
+  $('#volMenos').addEventListener('click', function(){ volar(-10); });
+  $('#volMas').addEventListener('click', function(){ volar(10); });
+  $('#entrar').addEventListener('click', entrar);
+  $('#pin').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); entrar(); } });
+  $('#pin').addEventListener('input', function(){ var p = soloNumeros(this.value); if (p !== this.value) this.value = p; if (p.length === 4 && !prueba) entrar(); else if (p.length < 4) aviso(''); });
+  $('#salir').addEventListener('click', function(ev){ ev.preventDefault(); pin = ''; try { localStorage.removeItem('lumPin'); } catch(e) {} vista(); aviso(''); $('#pin').value = ''; });
+  // El código QR de la compu trae el PIN (…/control#p=1234): entra sin escribir nada
+  var enQr = (location.hash.match(/p=(\d{4})/) || [])[1];
+  if (enQr) { try { history.replaceState(null, '', location.pathname); } catch(e) {} pin = ''; vista(); $('#pin').value = enQr; probar(enQr, false); }
+  else { vista(); if (pin) probar(pin, true); else { try { $('#pin').focus(); } catch(e) {} } }
+  // revisa cada 0,25 s mientras hay una orden esperando respuesta; si no, cada segundo
+  (function ciclo(){ leer(); setTimeout(ciclo, Object.keys(pend).length ? 250 : 1000); })();
+  setInterval(function(){ var ahora = Date.now(); for (var k in pend) if (ahora - pend[k].ini > 12000) delete pend[k]; }, 3000);
+})();
+</script>
+</body>
+</html>

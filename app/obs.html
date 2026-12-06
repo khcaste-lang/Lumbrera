@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lumbrera · Capa para transmisión</title>
+<link rel="stylesheet" href="../fuentes/fuentes.css">
+<style>
+/* Capa transparente para OBS: muestra encima de la cámara lo que se proyecta en Lumbrera. */
+html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+body{font-family:"Quicksand","Poppins",sans-serif;color:#fff}
+#raiz{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 5vw 4.5vh;box-sizing:border-box;gap:1.2vh}
+body.completo #raiz{justify-content:center;padding:6vh 7vw}
+.caja{max-width:100%;box-sizing:border-box;background:rgba(10,12,18,.78);border-left:.45vw solid #f2b84b;border-radius:.6vw;padding:1.4vh 2vw;text-align:center;box-shadow:0 .6vh 3vh rgba(0,0,0,.35);transition:opacity .25s}
+body.completo .caja{background:rgba(0,0,0,.55);border:0;padding:3vh 4vw}
+.ref{font-size:2.3vh;font-weight:700;color:#f2b84b;letter-spacing:.04em;margin-bottom:.6vh;text-transform:uppercase}
+.txt{font-weight:700;line-height:1.3;text-shadow:0 .2vh .6vh rgba(0,0,0,.6)}
+.tr{font-weight:600;line-height:1.3;margin-top:.8vh;color:#bfe3ff}
+.sub{background:rgba(0,0,0,.72);border-radius:.5vw;padding:.8vh 1.6vw;text-align:center;font-weight:700;font-size:3.6vh;line-height:1.3;max-width:100%}
+.sub .st-tr{font-weight:600;color:#bfe3ff}
+.sub .st-parcial{opacity:.75}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<div id="raiz"><div class="caja oculto" id="caja"><div class="ref" id="ref"></div><div class="txt" id="txt"></div><div id="trs"></div></div><div class="sub oculto" id="sub"></div></div>
+<script>
+(function(){
+  // ?modo=abajo (franja abajo, por defecto) | completo (texto al centro) | subtitulos (solo traducción en vivo)
+  // &idiomas=0 para no mostrar traducciones · &texto=0 para no mostrar versículos/cantos
+  var q = {}; location.search.replace(/^\?/, '').split('&').forEach(function(p){ var i = p.indexOf('='); if (i > 0) q[p.slice(0, i)] = decodeURIComponent(p.slice(i + 1)); });
+  var modo = q.modo || 'abajo', conIdiomas = q.idiomas !== '0', conTexto = q.texto !== '0' && modo !== 'subtitulos';
+  if (modo === 'completo') document.body.classList.add('completo');
+  var $ = function(id){ return document.getElementById(id); };
+  var ultimo = '';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+  function tam(n){   // letra según el largo del texto, para que siempre entre
+    var base = modo === 'completo' ? 7 : 4.6;
+    if (n > 380) return base * 0.55; if (n > 260) return base * 0.66; if (n > 170) return base * 0.78; if (n > 100) return base * 0.9; return base;
+  }
+  function pintar(e){
+    var firma = JSON.stringify([e.negro, e.titulo, e.texto, e.ref, e.partes, e.subHtml]);
+    if (firma === ultimo) return; ultimo = firma;
+    var hayTexto = conTexto && !e.negro && e.textoPlano;
+    $('caja').classList.toggle('oculto', !hayTexto);
+    if (hayTexto) {
+      var largo = String(e.texto || '').length + (conIdiomas ? (e.partes || []).reduce(function(s, p){ return s + String(p.t || '').length; }, 0) : 0);
+      var sz = tam(largo);
+      $('ref').textContent = e.ref || e.titulo || '';
+      $('ref').classList.toggle('oculto', !(e.ref || e.titulo));
+      $('txt').style.fontSize = sz + 'vh';
+      $('txt').textContent = e.texto || '';
+      $('trs').innerHTML = conIdiomas ? (e.partes || []).map(function(p){ return '<div class="tr" style="font-size:' + (sz * 0.85) + 'vh;color:' + esc(p.col || '#bfe3ff') + '">' + esc(p.t) + '</div>'; }).join('') : '';
+    }
+    var haySub = !e.negro && e.subHtml;
+    $('sub').classList.toggle('oculto', !haySub);
+    if (haySub) $('sub').innerHTML = e.subHtml;   // ya viene escapado desde Lumbrera
+  }
+  function leer(){
+    fetch('/api/estado', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(pintar).catch(function(){});
+  }
+  leer(); setInterval(leer, 500);
+})();
+</script>
+</body>
+</html>
