@@ -551,6 +551,11 @@ function escribirVisor(w, modo) {
     if (d2 && d2.event === 'onStateChange') st = d2.info;
     else if (d2 && d2.event === 'infoDelivery' && d2.info && typeof d2.info.playerState === 'number') st = d2.info.playerState;
     if (st !== null && v.e === escenaPrincipal()) estadoYt(st);
+    if (d2 && d2.event === 'infoDelivery' && d2.info && v.e === escenaPrincipal() && vivo.tipo === 'youtube') {
+      if (typeof d2.info.currentTime === 'number') ytPos.t = d2.info.currentTime;
+      if (typeof d2.info.duration === 'number' && d2.info.duration > 0) ytPos.d = d2.info.duration;
+      actualizarVidUI();
+    }
   });
   d.addEventListener('dblclick', () => { if (d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen().catch(() => {}); });
   d.addEventListener('keydown', ev => teclas(ev, true));
@@ -1411,12 +1416,22 @@ function proyectarYoutube(id, titulo) {
   pintar(false);
   agregarVidHist(id, titulo);
   if (!titulo || titulo === 'Video de YouTube') tituloYoutube(id);
-  ytEstado = -1;
+  ytEstado = -1; ytPos.t = 0; ytPos.d = 0; ytPos.id = id;
   mostrarReproductor('yt', titulo || 'Video de YouTube', 'Cargando…');
   vigilarArranque(id);
   $$('.yt-item.vivo').forEach(x => x.classList.remove('vivo')); const el = $('.yt-item[data-id="' + id + '"]'); if (el) el.classList.add('vivo'); pintarHistYt();
   actualizarSig();
 }
+const ytPos = { t: 0, d: 0, id: '' };   // segundo actual y duración del video de YouTube (lo avisa el reproductor)
+function ytMarca() { const m = store.get('ytMarcas', {}); return (vivo.tipo === 'youtube' && m[vivo.mediaId] != null) ? m[vivo.mediaId] : null; }
+function ytIrA(s) { if (vivo.tipo !== 'youtube') return; s = Math.max(0, ytPos.d ? Math.min(s, ytPos.d - 1) : s); ytPos.t = s; ytComando('seekTo', [s, true]); ytComando('playVideo'); actualizarVidUI(); }
+function ytMover(dif) { ytIrA((ytPos.t || 0) + dif); }
+function ytMarcarCoro() {
+  if (vivo.tipo !== 'youtube') return;
+  const m = store.get('ytMarcas', {}); m[vivo.mediaId] = Math.floor(ytPos.t || 0); store.set('ytMarcas', m);
+  aviso('Coro marcado en ' + fmt(m[vivo.mediaId]) + '. Cuando quiera volver, toque “Ir al coro”. Queda guardado para este video.', 6000); actualizarVidUI();
+}
+function ytIrCoro() { const m = ytMarca(); if (m == null) { aviso('Este video todavía no tiene el coro marcado. Cuando llegue al coro, toque “📌 Marcar coro aquí”.', 7000); return; } ytIrA(m); }
 let ytEstado = -1;   // -1 sin empezar, 0 terminado, 1 reproduciendo, 2 pausa, 3 cargando, 5 listo
 const ESTADOS_YT = { '-1': 'Cargando…', 0: 'Terminó', 1: '▶ Reproduciendo', 2: '⏸ En pausa', 3: 'Cargando…', 5: 'Listo — toque Reproducir' };
 function estadoYt(st) {
@@ -1663,14 +1678,30 @@ function iniciarVideo() {
     if (vivo.tipo === 'youtube') { ytComando('seekTo', [0, true]); ytComando('playVideo'); return; }
     locales().forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
   });
-  $('#vidBarra').addEventListener('input', ev => { const p = escenaPrincipal().video; if (!p || !p.duration) return; const t = ev.target.value / 1000 * p.duration; locales().forEach(v => v.currentTime = t); });
+  $('#vidBarra').addEventListener('input', ev => {
+    if (vivo.tipo === 'youtube') { if (ytPos.d) { ytIrA(ev.target.value / 1000 * ytPos.d); } return; }
+    const p = escenaPrincipal().video; if (!p || !p.duration) return; const t = ev.target.value / 1000 * p.duration; locales().forEach(v => v.currentTime = t); });
   $('#vidVol').value = cfg.volumen;
   $('#vidVol').addEventListener('input', ev => { cfg.volumen = +ev.target.value; guardarCfg(); const p = escenaPrincipal(); if (p.esVisor && p.video) p.video.volume = cfg.volumen; });
+  $('#repAtras').addEventListener('click', () => (vivo.tipo === 'youtube' ? ytMover(-10) : locales().forEach(v => { v.currentTime = Math.max(0, v.currentTime - 10); })));
+  $('#repAdelante').addEventListener('click', () => (vivo.tipo === 'youtube' ? ytMover(10) : locales().forEach(v => { v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10); })));
+  $('#repMarcar').addEventListener('click', ytMarcarCoro);
+  $('#repCoro').addEventListener('click', ytIrCoro);
   $('#repQuitar').addEventListener('click', () => limpiar());
   $('#repYoutube').addEventListener('click', abrirEnYoutube);
 }
 function fmt(t) { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 function actualizarVidUI() {
+  const esYt = vivo.tipo === 'youtube';
+  $('#repMarcar').classList.toggle('oculto', !esYt); $('#repCoro').classList.toggle('oculto', !esYt);
+  if (esYt) {
+    const m = ytMarca();
+    $('#repCoro').textContent = m == null ? '↩ Ir al coro' : '↩ Ir al coro (' + fmt(m) + ')';
+    $('#repCoro').classList.toggle('apagado', m == null);
+    if (ytPos.d) { if (document.activeElement !== $('#vidBarra')) $('#vidBarra').value = Math.round(ytPos.t / ytPos.d * 1000); $('#vidTiempo').textContent = fmt(ytPos.t) + ' / ' + fmt(ytPos.d); }
+    else $('#vidTiempo').textContent = '';
+    return;
+  }
   const v = escenaPrincipal().video; if (!v) return;
   if (v.duration) $('#vidBarra').value = Math.round(v.currentTime / v.duration * 1000);
   $('#vidTiempo').textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
@@ -2047,7 +2078,7 @@ function ayuda() {
     seccion('Durante el culto', pasos([
       '<b>Biblia:</b> escriba la cita (Juan 3:16) o unas palabras, toque el versículo y use Siguiente.',
       '<b>Cantos:</b> busque el canto y toque la estrofa. Los números 1 a 9 van directo a una estrofa.',
-      '<b>Videos:</b> busque en YouTube y toque la imagen para proyectarlo, o 🎵 <b>De fondo</b> para que solo suene.',
+      '<b>Videos:</b> busque en YouTube y toque la imagen para proyectarlo, o 🎵 <b>De fondo</b> para que solo suene. Con el video en pantalla tiene barra de avance, ⏪ 10 s / 10 s ⏩ y 📌 <b>Marcar coro</b> / ↩ <b>Ir al coro</b> (también desde el celular).',
       '<b>Anuncios:</b> escriba en la cinta, o un texto grande con cuenta regresiva.',
       '<b>Traducción:</b> encienda EN o FR y 🎙 <b>Traducción en vivo</b> para que se traduzca lo que dice el predicador.',
       '<b>Versículos y cantos:</b> toque 📖 <b>Traducir versículos</b> para que también salgan en los idiomas encendidos, en la pantalla de proyección. Es independiente de la traducción en vivo; vuelva a tocarlo para dejarlos solo en español.',
@@ -2643,7 +2674,7 @@ function estadoParaCelular() {
   const c = contenido();
   const sig = (vivo.tipo === 'texto' && nav.i >= 0 && nav.items[nav.i + 1]) ? (nav.items[nav.i + 1].etqCorta || nav.items[nav.i + 1].texto || '') : '';
   return { activo: !!cfg.remotoActivo, etq: vivo.etq || '', titulo: c.titulo || '', texto: c.texto || (vivo.tipo === 'imagen' ? '🖼 ' + (vivo.etq || 'Imagen') : vivo.tipo === 'youtube' ? '▶ ' + (vivo.nombre || 'YouTube') : vivo.tipo === 'video' ? '🎬 ' + (vivo.nombre || 'Video') : ''), sig: String(sig).slice(0, 140), negro, logo: logoVivo, cinta: !!(cinta.activa && cinta.lineas.length), sub: !!(sub && sub.on), textoPlano: vivo.tipo === 'texto' && !c.cuenta, ref: c.ref || '', partes: (vivo.tipo === 'texto' ? partesDe(c).filter(p => p.lang !== 'es' && p.lang !== 'par').map(p => ({ t: p.texto, col: datosIdioma(p.lang).col })) : []), subHtml: (sub && sub.on) ? htmlSub(null) : '', idiomas: hayIdiomas(), langs: cfg.idiomas.lista.map(l => ({ c: l.c, n: banderaIdioma(l.c) + ' ' + l.c.toUpperCase(), on: idiomasOn.includes(l.c) })), i: nav.i, items: nav.items.slice(0, 80).map(it => String(it.etqCorta || it.texto || it.etq || '').slice(0, 90)), pinMal, resp: pinResp,
-    yt: vivo.tipo === 'youtube' ? { t: vivo.nombre || '', st: ytEstado } : null, mu: mu.id ? { t: mu.t, st: mu.estado, vol: Math.round(cfg.muVol) } : null,
+    yt: vivo.tipo === 'youtube' ? { t: vivo.nombre || '', st: ytEstado, p: Math.floor(ytPos.t || 0), d: Math.floor(ytPos.d || 0), c: ytMarca() } : null, mu: mu.id ? { t: mu.t, st: mu.estado, vol: Math.round(cfg.muVol) } : null,
     fondo: (cfg.fondo && cfg.fondo.nombre) || '', origen: nav.origen || '', datos: (remDatos && Date.now() - remDatos.hora < 8000) ? remDatos : null };
 }
 function ejecutarRemoto(c) {
@@ -2705,6 +2736,9 @@ function remotoMas(c) {
     case 'ytVer': if (a && a.id) proyectarYoutube(String(a.id).replace(/[^\w-]/g, ''), txt(a.t)); break;
     case 'ytFondo': if (a && a.id) musicaFondo(String(a.id).replace(/[^\w-]/g, ''), txt(a.t)); break;
     case 'ytPausa': alternarYt(); break;
+    case 'ytAtras': ytMover(-10); break; case 'ytAdelante': ytMover(10); break;
+    case 'ytMarcar': ytMarcarCoro(); break; case 'ytCoro': ytIrCoro(); break;
+    case 'ytIr': if (typeof a === 'number' && ytPos.d) ytIrA(Math.max(0, Math.min(1000, a)) / 1000 * ytPos.d); break;
     case 'muPausa': if (mu.id) { if (mu.estado === 1) muComando('pauseVideo'); else { clearInterval(mu.suave); mu.suave = null; muVolumen(); muComando('playVideo'); } } break;
     case 'muSuave': muApagarSuave(); break;
     case 'muQuitar': muQuitar(); break;
@@ -3820,5 +3854,5 @@ iniciarTrans();
 iniciarAfinador();
 $('#trAudio').addEventListener('click', grabarAudio);
 iniciarIdiomaUI();
-window.LUM_DEBUG = { get vivo() { return vivo; }, get nav() { return nav; }, get visores() { return visores; }, get cinta() { return cinta; }, get cfg() { return cfg; }, parsearCita, buscarLibro, parsearPegado, abrirVisor, get mis() { return mis; }, sub, agregarFrase, alternarSub, get tam() { return tam; } };
+window.LUM_DEBUG = { proyectarYoutube, ytPos, ytMarca, ejecutarRemoto, get vivo() { return vivo; }, get nav() { return nav; }, get visores() { return visores; }, get cinta() { return cinta; }, get cfg() { return cfg; }, parsearCita, buscarLibro, parsearPegado, abrirVisor, get mis() { return mis; }, sub, agregarFrase, alternarSub, get tam() { return tam; } };
 })();

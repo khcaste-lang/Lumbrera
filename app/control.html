@@ -148,7 +148,7 @@ nav.tabs button.act{color:var(--acento);background:#23201a}
     </div>
     <div class="fila uno"><button data-c="subtitulos" id="bSub">🎙 Traducción en vivo</button></div>
     <div class="fila" id="langs"></div>
-    <div class="caja oculto" id="cajaYt"><div class="t" id="ytT"></div><div class="fila dos"><button data-c="ytPausa" id="ytPlay">⏯ Pausa / seguir</button><button data-c="limpiar">⏹ Quitar video</button></div></div>
+    <div class="caja oculto" id="cajaYt"><div class="t" id="ytT"></div><input type="range" id="ytBarra" min="0" max="1000" value="0" style="width:100%"><div id="ytTiempo" style="text-align:center;font-size:13px;opacity:.8;margin:2px 0 8px"></div><div class="fila dos"><button data-c="ytAtras">⏪ 10 s</button><button data-c="ytAdelante">10 s ⏩</button></div><div class="fila dos"><button data-c="ytMarcar">📌 Marcar coro</button><button data-c="ytCoro" id="ytCoro">↩ Ir al coro</button></div><div class="fila dos"><button data-c="ytPausa" id="ytPlay">⏯ Pausa / seguir</button><button data-c="limpiar">⏹ Quitar video</button></div></div>
     <div class="caja oculto" id="cajaMu"><div class="t" id="muT"></div>
       <div class="fila"><button data-c="muPausa" id="muPlay">⏯</button><button data-c="muSuave">Apagar suave</button><button data-c="muQuitar">Quitar</button></div>
       <div class="vol"><button id="volMenos">−</button><span id="volTxt"></span><button id="volMas">+</button></div></div>
@@ -313,7 +313,13 @@ nav.tabs button.act{color:var(--acento);background:#23201a}
     var lf = JSON.stringify(e.langs || []);
     if (lf !== ultLangs) { ultLangs = lf; $('#langs').innerHTML = (e.langs || []).map(function(l){ return '<button data-l="' + esc(l.c) + '" class="' + (l.on ? 'on' : '') + '">' + esc(l.n) + '</button>'; }).join(''); }
     $('#cajaYt').classList.toggle('oculto', !e.yt);
-    if (e.yt) { $('#ytT').textContent = '📺 ' + e.yt.t; $('#ytPlay').textContent = e.yt.st === 1 ? '⏸ Pausa' : '▶ Reproducir'; }
+    if (e.yt) {
+      $('#ytT').textContent = '📺 ' + e.yt.t; $('#ytPlay').textContent = e.yt.st === 1 ? '⏸ Pausa' : '▶ Reproducir';
+      function mm(s){ s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+      if (!ytArrastra) $('#ytBarra').value = e.yt.d ? Math.round(e.yt.p / e.yt.d * 1000) : 0;
+      $('#ytTiempo').textContent = e.yt.d ? mm(e.yt.p) + ' / ' + mm(e.yt.d) : '';
+      $('#ytCoro').textContent = e.yt.c == null ? '↩ Ir al coro' : '↩ Ir al coro (' + mm(e.yt.c) + ')';
+    }
     $('#cajaMu').classList.toggle('oculto', !e.mu);
     if (e.mu) { $('#muT').textContent = '🎵 Música de fondo: ' + e.mu.t; $('#muPlay').textContent = e.mu.st === 1 ? '⏸ Pausa' : '▶ Seguir'; $('#volTxt').textContent = 'Volumen ' + e.mu.vol + '%'; }
     $('#fAct').textContent = e.fondo ? 'Fondo actual: ' + e.fondo : '';
@@ -366,6 +372,13 @@ nav.tabs button.act{color:var(--acento);background:#23201a}
       return '<button data-fondo="' + i + '" style="' + esc(st) + '"><span>' + (f.v ? '▶ ' : '') + esc(f.n) + '</span></button>';
     }).join('');
   }
+  var ytArrastra = false;
+  (function(){
+    var b = document.getElementById('ytBarra'); if (!b) return;
+    function ini(){ ytArrastra = true; }
+    function fin(){ enviar('ytIr', +b.value); setTimeout(function(){ ytArrastra = false; }, 1500); }
+    b.addEventListener('touchstart', ini); b.addEventListener('mousedown', ini); b.addEventListener('change', fin);
+  })();
   function leer(){
     if (!pin) return;
     pedir('/api/estado?v=' + ultV + '&_=' + Date.now(), 'GET', null, function(e){ fallos = 0; if (e.igual) return; ultV = e.v || 0; pintar(e); }, function(){ fallos++; if (fallos > 2) $('#estado').innerHTML = '<b style="color:#e5484d">Sin conexión</b> con la compu. Revise que estén en el mismo WiFi.'; });

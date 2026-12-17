@@ -192,13 +192,15 @@ input[type=color]{width:60px;height:34px;border:1px solid var(--borde2);backgrou
 .filtros .btn{height:32px;font-size:13px}
 
 /* reproductor */
-.reproductor{display:grid;grid-template-columns:1fr auto auto auto auto auto;grid-template-areas:"info info info info info info" "barra barra barra barra barra tiempo" "play inicio vol vol vol quitar";gap:8px;align-items:center;background:var(--panel);border:1px solid var(--borde);border-radius:var(--radio);padding:12px}
+.reproductor{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--borde);border-radius:var(--radio);padding:12px}
 .rep-info{grid-area:info;display:flex;gap:10px;align-items:baseline;min-width:0}
 .rep-info b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.reproductor .rango{grid-area:barra}
-#vidTiempo{grid-area:tiempo;white-space:nowrap}
-#repPlay{grid-area:play}#repInicio{grid-area:inicio}.rep-vol{grid-area:vol;display:flex;gap:6px;align-items:center}#repQuitar{grid-area:quitar}
-.reproductor.yt .rango,.reproductor.yt #vidTiempo,.reproductor.yt .rep-vol{display:none}
+.rep-info{flex-basis:100%}
+.reproductor .rango{flex:1 1 55%;min-width:120px}
+#vidTiempo{white-space:nowrap;min-width:5.5em;text-align:right}
+.rep-vol{display:flex;gap:6px;align-items:center}#repQuitar{margin-left:auto}
+.reproductor.yt .rep-vol{display:none}
+.reproductor .btn.apagado{opacity:.55}
 
 /* resultados youtube */
 .yt-res{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:max-content;gap:14px;align-content:start;padding-right:4px}
@@ -241,9 +243,6 @@ input[type=color]{width:60px;height:34px;border:1px solid var(--borde2);backgrou
 .escenario.en-negro .esc-actual{color:#666}
 #fonGaleria{flex:1;min-height:0;grid-auto-rows:max-content}
 .fondo{flex:none}
-.reproductor.yt{display:flex;flex-wrap:wrap;align-items:center}
-.reproductor.yt .rep-info{flex-basis:100%}
-.reproductor.yt #repQuitar{margin-left:auto}
 
 /* ===== v3 ===== */
 .bib-busca{position:relative;flex:1;display:flex;min-width:0}

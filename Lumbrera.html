@@ -15,7 +15,7 @@
 <header class="top">
   <div class="marca" title="Acerca de Lumbrera">
     <svg viewBox="0 0 24 24" class="logo"><path d="M12 2c2.5 3 4 5.2 4 7.3A4 4 0 0 1 12 13.5a4 4 0 0 1-4-4.2C8 7.2 9.5 5 12 2z" fill="currentColor"/><path d="M6 15h12l-1.2 3.5a2 2 0 0 1-1.9 1.5H9.1a2 2 0 0 1-1.9-1.5L6 15z" fill="currentColor" opacity=".55"/><rect x="9" y="20.6" width="6" height="1.4" rx=".7" fill="currentColor" opacity=".55"/></svg>
-    <div><b>Lumbrera</b><small>“Lámpara es a mis pies tu palabra” · Sal 119:105<span class="ver">· versión 52</span></small></div>
+    <div><b>Lumbrera</b><small>“Lámpara es a mis pies tu palabra” · Sal 119:105<span class="ver">· versión 53</span></small></div>
   </div>
   <div class="top-acciones">
     <span id="indVivo" class="ind-vivo oculto"></span>
@@ -214,6 +214,10 @@
         <input type="range" id="vidBarra" min="0" max="1000" value="0" class="rango">
         <span id="vidTiempo" class="nota"></span>
         <button id="repPlay" class="btn">⏯ Pausa / Seguir</button>
+        <button id="repAtras" class="btn" title="Retrocede 10 segundos">⏪ 10 s</button>
+        <button id="repAdelante" class="btn" title="Adelanta 10 segundos">10 s ⏩</button>
+        <button id="repMarcar" class="btn oculto" title="Guarda este momento del video como el coro. Queda guardado para la próxima vez.">📌 Marcar coro aquí</button>
+        <button id="repCoro" class="btn oculto" title="Salta al coro marcado y sigue reproduciendo">↩ Ir al coro</button>
         <button id="repInicio" class="btn">⏮ Desde el inicio</button>
         <label class="nota rep-vol">Volumen <input type="range" id="vidVol" min="0" max="1" step="0.05" value="1"></label>
         <button id="repYoutube" class="btn oculto" title="Si un video no se reproduce en la pantalla: lo abre directo en YouTube para arrastrarlo a las TVs">Abrir en YouTube</button>

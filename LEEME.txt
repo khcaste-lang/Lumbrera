@@ -163,7 +163,11 @@ TRANSMITIR EN VIVO (Facebook, YouTube y otras)
 
 YOUTUBE
   Pegue el enlace en Videos y toque la imagen del video: empieza a reproducirse en la
-  pantalla de proyección. Tocarla otra vez = pausa / seguir. También puede buscar con
+  pantalla de proyección. Tocarla otra vez = pausa / seguir.
+  BARRA DE AVANCE Y CORO: en la compu (y en el celular, pestaña En vivo) hay una barra para
+  saltar a otro minuto, botones de 10 segundos atrás / adelante, "📌 Marcar coro" (guarda
+  ese momento del video, aun después de cerrar Lumbrera) y "↩ Ir al coro" (vuelve ahí).
+  También puede buscar con
   una clave gratuita (Estilo → YouTube → "¿Cómo saco la clave?").
   A la derecha queda siempre el HISTORIAL DE YOUTUBE con todo lo que presentó: búsquelo
   por nombre, márquelo con ★ como favorito y tóquelo para volver a usarlo.
